@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Елена Ромашова — преподаватель английского · разговорный, экзамены, для работы</title>
+<meta name="description" content="Индивидуальные онлайн-занятия английским с преподавателем. Разговорный, подготовка к экзаменам, английский для работы и переезда. Пробный урок бесплатно.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7F0;
+    --surface:#FFFFFF;
+    --surface-2:#F3ECE0;
+    --ink:#16233A;
+    --ink-soft:#4B5568;
+    --muted:#8C8677;
+    --line:#EAE1D2;
+    --line-2:#DDD2BF;
+    --accent:#C4433B;
+    --accent-2:#A5322B;
+    --accent-tint:#F8E7E3;
+    --navy:#16233A;
+    --gold:#D99A2B;
+    --shadow-sm:0 1px 2px rgba(22,35,58,.05),0 4px 14px rgba(22,35,58,.05);
+    --shadow-md:0 14px 34px rgba(22,35,58,.1),0 4px 12px rgba(22,35,58,.06);
+    --shadow-lg:0 30px 70px rgba(22,35,58,.16),0 10px 28px rgba(22,35,58,.09);
+    --r-sm:12px; --r-md:18px; --r-lg:24px; --r-xl:32px;
+    --maxw:1160px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font-display:"Lora",Georgia,serif;
+    --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.12;letter-spacing:-.01em;margin:0}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent-tint);color:var(--accent)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);display:inline-block;border-radius:2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-body);font-size:16px;font-weight:600;cursor:pointer;padding:15px 26px;border-radius:10px;border:1.5px solid transparent;transition:transform .18s var(--ease),box-shadow .25s var(--ease),background .2s,color .2s,border-color .2s;line-height:1;white-space:nowrap}
+  .btn svg{width:18px;height:18px}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(196,67,59,.28)}
+  .btn-primary:hover{background:var(--accent-2);transform:translateY(-2px);box-shadow:0 14px 30px rgba(196,67,59,.36)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .btn-lg{padding:18px 32px;font-size:17px}
+  a:focus-visible,button:focus-visible{outline:3px solid rgba(196,67,59,.4);outline-offset:3px;border-radius:8px}
+
+  header{position:sticky;top:0;z-index:100;transition:background .3s,box-shadow .3s,border-color .3s;background:rgba(251,247,240,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(251,247,240,.93);box-shadow:0 4px 20px rgba(22,35,58,.06);border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--font-display);font-weight:700;font-size:20px}
+  .brand .mark{width:40px;height:40px;flex:none;border-radius:11px;background:var(--navy);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-sm)}
+  .brand .mark svg{width:22px;height:22px;color:var(--accent)}
+  .brand small{display:block;font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .nav-links{display:flex;align-items:center;gap:30px}
+  .nav-links a{font-size:15px;font-weight:500;color:var(--ink-soft);transition:color .2s}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .burger{display:none;width:44px;height:44px;border:1px solid var(--line-2);background:var(--surface);border-radius:11px;cursor:pointer;align-items:center;justify-content:center}
+  .burger svg{width:22px;height:22px}
+  .mobile-menu{display:none;flex-direction:column;padding:12px 24px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
+  .mobile-menu a{padding:13px 8px;font-size:17px;font-weight:500;border-bottom:1px solid var(--line)}
+  .mobile-menu a:last-child{border-bottom:none}.mobile-menu .btn{margin-top:12px}.mobile-menu.open{display:flex}
+
+  /* HERO */
+  .hero{position:relative;padding:72px 0 88px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+  .hero h1{font-size:clamp(38px,5.4vw,60px);letter-spacing:-.02em}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero .lede{margin-top:22px;font-size:clamp(17px,2vw,20px);color:var(--ink-soft);max-width:35ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+  .hero-trust{display:flex;gap:28px;margin-top:42px;flex-wrap:wrap}
+  .hero-trust .stat b{font-family:var(--font-display);font-size:31px;font-weight:700;display:block;line-height:1}
+  .hero-trust .stat span{font-size:13.5px;color:var(--muted)}
+  .hero-trust .stat + .stat{padding-left:28px;border-left:1px solid var(--line-2)}
+
+  .hcard{position:relative}
+  .hcard-inner{position:relative;aspect-ratio:1/1.08;border-radius:var(--r-xl);overflow:hidden;background:linear-gradient(160deg,var(--navy),#0E1826);box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.08)}
+  .hcard-inner .flag{position:absolute;inset:0;opacity:.14}
+  .hcard-inner .big{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:150px;color:rgba(255,255,255,.9);font-style:italic}
+  .hcard .chip{position:absolute;display:flex;align-items:center;gap:10px;background:var(--surface);padding:12px 15px;border-radius:13px;box-shadow:var(--shadow-md);font-size:14px;font-weight:600;border:1px solid var(--line)}
+  .hcard .chip svg{width:18px;height:18px;color:var(--accent)}
+  .chip-1{top:24px;left:-22px}
+  .chip-2{bottom:88px;right:-24px}
+  .chip-3{bottom:-14px;left:30px;background:var(--accent);color:#fff;border-color:transparent}
+  .chip-3 svg{color:#fff}
+
+  .sect{padding:88px 0;position:relative}
+  .sect-head{max-width:640px;margin-bottom:50px}
+  .sect-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sect-head h2{font-size:clamp(30px,4vw,44px);margin-top:16px}
+  .sect-head p{margin-top:16px;font-size:18px;color:var(--ink-soft)}
+
+  /* GOALS */
+  .goals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .goal{padding:28px 24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s}
+  .goal:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+  .goal .ic{width:50px;height:50px;border-radius:13px;background:var(--accent-tint);color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
+  .goal .ic svg{width:25px;height:25px}
+  .goal h3{font-size:19px;margin-bottom:6px}
+  .goal p{font-size:14.5px;color:var(--ink-soft);line-height:1.5}
+
+  /* FORMATS */
+  .formats{background:var(--navy);color:#EFEDE6}
+  .formats .eyebrow{color:#E7A38C}.formats .eyebrow::before{background:#E7A38C}
+  .formats h2{color:#fff}.formats .sect-head p{color:#AEB6C4}
+  .fmt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .fmt{padding:26px 22px;border-radius:var(--r-md);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:background .25s,transform .25s var(--ease)}
+  .fmt:hover{background:rgba(255,255,255,.09);transform:translateY(-4px)}
+  .fmt .ic{width:46px;height:46px;border-radius:12px;background:rgba(196,67,59,.2);color:#F0A091;display:grid;place-items:center;margin-bottom:16px}
+  .fmt .ic svg{width:23px;height:23px}
+  .fmt h3{font-size:18px;color:#fff;margin-bottom:6px;font-weight:600}
+  .fmt p{font-size:14px;color:#AEB6C4;line-height:1.5}
+
+  /* METHOD */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step{padding:32px 28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s}
+  .step:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+  .step .num{font-family:var(--font-display);font-size:34px;font-weight:700;color:var(--accent-tint);line-height:1}
+  .step h3{font-size:20px;margin:12px 0 8px}
+  .step p{font-size:15px;color:var(--ink-soft);line-height:1.55}
+
+  /* TEACHER */
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:center}
+  .about-photo{aspect-ratio:1/1.15;border-radius:var(--r-xl);background:linear-gradient(160deg,#E7D9C2,#D2BF9E);position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+  .about-photo .monogram{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-style:italic;font-size:120px;color:rgba(22,35,58,.14)}
+  .about-photo .badge{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:16px;padding:15px 18px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow-sm)}
+  .about-photo .badge svg{width:30px;height:30px;color:var(--accent);flex:none}
+  .about-photo .badge b{display:block;font-size:15px}
+  .about-photo .badge span{font-size:13px;color:var(--ink-soft)}
+  .about h2{font-size:clamp(28px,3.8vw,42px)}
+  .about .body{margin-top:18px;font-size:17px;color:var(--ink-soft);display:flex;flex-direction:column;gap:14px}
+  .about .body b{color:var(--ink);font-weight:600}
+  .creds{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .creds .cred{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;background:var(--surface);border:1px solid var(--line);padding:10px 15px;border-radius:999px;box-shadow:var(--shadow-sm)}
+  .creds .cred svg{width:17px;height:17px;color:var(--accent)}
+
+  /* PLANS */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .plan{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 28px;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s}
+  .plan:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+  .plan.featured{border:2px solid var(--accent);box-shadow:var(--shadow-md);position:relative}
+  .plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--accent);padding:6px 16px;border-radius:999px;box-shadow:var(--shadow-sm)}
+  .plan h3{font-size:21px;margin-bottom:6px}
+  .plan .desc{font-size:14px;color:var(--ink-soft);min-height:40px}
+  .plan .price{font-family:var(--font-display);font-size:34px;font-weight:700;margin:18px 0 2px;display:flex;align-items:baseline;gap:6px}
+  .plan .price span{font-size:14px;font-weight:500;color:var(--muted);font-family:var(--font-body)}
+  .plan ul{list-style:none;padding:0;margin:20px 0 26px;display:flex;flex-direction:column;gap:12px}
+  .plan li{display:flex;gap:11px;font-size:14.5px;line-height:1.45}
+  .plan li svg{flex:none;width:20px;height:20px;color:var(--accent);margin-top:1px}
+  .plan .btn{margin-top:auto;width:100%}
+
+  /* TESTI */
+  .testi{background:var(--surface-2)}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 26px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .quote .stars{display:flex;gap:3px;color:var(--gold);margin-bottom:14px}
+  .quote .stars svg{width:17px;height:17px}
+  .quote p{font-size:16px;line-height:1.6}
+  .quote .who{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+  .quote .av{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:17px;flex:none}
+  .quote .who b{display:block;font-size:15px}.quote .who span{font-size:12.5px;color:var(--muted)}
+
+  /* FAQ */
+  .faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .faq{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;transition:box-shadow .25s,border-color .25s}
+  .faq[open]{box-shadow:var(--shadow-sm);border-color:var(--line-2)}
+  .faq summary{list-style:none;cursor:pointer;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:600;font-size:17.5px;font-family:var(--font-display)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .pl{flex:none;width:26px;height:26px;position:relative}
+  .faq summary .pl::before,.faq summary .pl::after{content:"";position:absolute;background:var(--accent);border-radius:2px;top:50%;left:50%;transform:translate(-50%,-50%)}
+  .faq summary .pl::before{width:15px;height:2px}.faq summary .pl::after{width:2px;height:15px;transition:transform .3s var(--ease)}
+  .faq[open] summary .pl::after{transform:translate(-50%,-50%) scaleY(0)}
+  .faq .ans{padding:0 24px 24px;color:var(--ink-soft);font-size:16px;line-height:1.6}
+
+  /* CTA */
+  .cta{padding:92px 0}
+  .cta-card{position:relative;background:linear-gradient(150deg,var(--navy),#0D1826);border-radius:var(--r-xl);padding:56px;overflow:hidden;box-shadow:var(--shadow-lg)}
+  .cta-card .glow{position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(196,67,59,.34),transparent 64%);top:-190px;right:-110px}
+  .cta-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .cta-inner h2{color:#fff;font-size:clamp(28px,3.6vw,40px)}
+  .cta-inner .lede{color:#AEB6C4;margin-top:16px;font-size:18px}
+  .cta-perks{margin-top:22px;display:flex;flex-direction:column;gap:11px}
+  .cta-perks .p{display:flex;gap:11px;align-items:center;color:#E7E4DC;font-size:15.5px}
+  .cta-perks svg{width:20px;height:20px;color:#F0A091;flex:none}
+  form{background:var(--surface);border-radius:var(--r-lg);padding:30px;box-shadow:var(--shadow-md)}
+  form h3{font-size:22px;margin-bottom:6px}
+  form .sub{font-size:14.5px;color:var(--muted);margin-bottom:22px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+  .field input,.field select{width:100%;padding:14px 16px;border:1.5px solid var(--line-2);border-radius:12px;font-family:var(--font-body);font-size:16px;color:var(--ink);background:var(--surface);transition:border-color .2s,box-shadow .2s}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(196,67,59,.12)}
+  form .btn{width:100%;margin-top:6px}
+  form .fineprint{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:center;line-height:1.5}
+  .form-success{display:none;text-align:center;padding:28px 10px}
+  .form-success.show{display:block;animation:pop .5s var(--ease)}
+  @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+  .form-success .ok{width:64px;height:64px;border-radius:50%;background:var(--accent-tint);color:var(--accent);display:grid;place-items:center;margin:0 auto 18px}
+  .form-success .ok svg{width:32px;height:32px}
+  .form-success h3{margin-bottom:8px}.form-success p{color:var(--ink-soft);font-size:15.5px}
+
+  footer{border-top:1px solid var(--line);padding:50px 0 34px}
+  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+  .foot-brand{max-width:340px}.foot-brand .brand{margin-bottom:14px}.foot-brand p{font-size:14.5px;color:var(--ink-soft)}
+  .foot-col h4{font-family:var(--font-body);font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px;font-weight:600}
+  .foot-col a{display:block;font-size:15px;color:var(--ink-soft);margin-bottom:10px;transition:color .2s}
+  .foot-col a:hover{color:var(--accent)}
+  .foot-bottom{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+  .foot-bottom a{color:var(--accent);font-weight:600}
+
+  .reveal-ready [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  [data-reveal].in{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:46px}.hcard{max-width:400px;margin:0 auto}
+    .about-grid{grid-template-columns:1fr;gap:38px}.about-photo{max-width:360px;margin:0 auto}
+    .cta-inner{grid-template-columns:1fr;gap:32px}
+    .goals-grid{grid-template-columns:1fr;max-width:440px;margin:0 auto}
+    .fmt-grid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+    .plans{grid-template-columns:1fr;max-width:440px;margin:0 auto}.plan.featured{order:-1}
+    .testi-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+  }
+  @media (max-width:680px){
+    body{font-size:16px}.nav-links{display:none}.nav-cta .btn-ghost{display:none}.burger{display:flex}
+    .sect{padding:62px 0}.cta-card{padding:32px 22px}.fmt-grid{grid-template-columns:1fr}
+    .hero-trust .stat + .stat{padding-left:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto!important}
+    .reveal-ready [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Елена Ромашова, преподаватель английского">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M12 5v14M8 19h8"/></svg></span>
+      <span>Елена Ромашова<small>Преподаватель английского</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="#goals">Цели</a><a href="#formats">Форматы</a><a href="#method">Как проходит</a><a href="#plans">Цены</a><a href="#testi">Отзывы</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#faq" class="btn btn-ghost">Вопросы</a>
+      <a href="#cta" class="btn btn-primary">Пробный урок</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#goals">Цели</a><a href="#formats">Форматы</a><a href="#method">Как проходит</a><a href="#plans">Цены</a><a href="#testi">Отзывы</a><a href="#faq">Вопросы</a>
+    <a href="#cta" class="btn btn-primary">Записаться на пробный урок</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow" data-reveal>Индивидуальный английский · онлайн</span>
+      <h1 data-reveal>Заговори по-английски <em>свободно</em> — без зубрёжки и страха ошибиться</h1>
+      <p class="lede" data-reveal>Живые занятия один на один под вашу цель: разговорный, работа, переезд или экзамен. Программа под вас, а не учебник ради учебника.</p>
+      <div class="hero-cta" data-reveal>
+        <a href="#cta" class="btn btn-primary btn-lg">Бесплатный пробный урок</a>
+        <a href="#method" class="btn btn-ghost btn-lg">Как проходят занятия
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust" data-reveal>
+        <div class="stat"><b data-count="11">0</b><span>лет преподаю</span></div>
+        <div class="stat"><b data-count="600" data-suffix="+">0</b><span>учеников</span></div>
+        <div class="stat"><b data-count="4">0</b><span>уровня за год*</span></div>
+      </div>
+    </div>
+    <div class="hcard" data-reveal>
+      <div class="hcard-inner">
+        <svg class="flag" viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="40" fill="#0E1826"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="6"/><path d="M0 0l60 40M60 0L0 40" stroke="#C4433B" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="10"/><path d="M30 0v40M0 20h60" stroke="#C4433B" stroke-width="6"/></svg>
+        <span class="big" aria-hidden="true">Aa</span>
+      </div>
+      <div class="chip chip-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Разговорная практика</div>
+      <div class="chip chip-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M6 20v-4M18 20V4"/></svg>Виден прогресс</div>
+      <div class="chip chip-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Программа под вас</div>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section class="sect" id="goals">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>С какой целью учат у меня</span>
+      <h2 data-reveal>Английский под вашу настоящую задачу</h2>
+      <p data-reveal>Мы не «проходим темы» — мы двигаемся к результату, который нужен именно вам.</p>
+    </div>
+    <div class="goals-grid">
+      <div class="goal" data-reveal><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Разговорный</h3><p>Снять языковой барьер и свободно говорить на любые темы без ступора.</p></div>
+      <div class="goal" data-reveal><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 13l2 2 4-4"/></svg></span><h3>Для работы</h3><p>Переговоры, письма, созвоны с иностранными коллегами и уверенность на собеседовании.</p></div>
+      <div class="goal" data-reveal><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Переезд и жизнь</h3><p>Английский для комфортной жизни за рубежом: быт, документы, общение.</p></div>
+      <div class="goal" data-reveal><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5"/></svg></span><h3>Экзамены</h3><p>Подготовка к IELTS, TOEFL и школьным экзаменам с чёткой стратегией на балл.</p></div>
+      <div class="goal" data-reveal><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2-6.3-4.6L5.7 21 8 14 2 9.6h7.6z"/></svg></span><h3>Для себя</h3><p>Фильмы в оригинале, книги, путешествия и удовольствие от языка без стресса.</p></div>
+      <div class="goal" data-reveal><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><h3>С нуля</h3><p>Мягкий старт для начинающих: понятно, по шагам, с быстрыми маленькими победами.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMATS -->
+<section class="sect formats" id="formats">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>Форматы</span>
+      <h2 data-reveal>Выберите, как вам удобнее заниматься</h2>
+    </div>
+    <div class="fmt-grid">
+      <div class="fmt" data-reveal><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span><h3>Индивидуально</h3><p>Всё внимание вам, максимальный темп прогресса.</p></div>
+      <div class="fmt" data-reveal><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="3"/><path d="M3 20a6 6 0 0 1 12 0M14 20a5 5 0 0 1 7 0"/></svg></span><h3>В паре</h3><p>Заниматься с другом или партнёром — веселее и выгоднее.</p></div>
+      <div class="fmt" data-reveal><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></span><h3>Интенсив</h3><p>Быстрый рывок к цели: чаще занятия, плотная практика.</p></div>
+      <div class="fmt" data-reveal><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Разговорный клуб</h3><p>Живая практика речи в небольшой дружеской группе.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="sect" id="method">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>Как проходят занятия</span>
+      <h2 data-reveal>Много речи, мало скучной теории</h2>
+      <p data-reveal>Грамматика — только та, что нужна, и сразу в деле. Говорим с первого урока.</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-reveal><span class="num">01</span><h3>Определяем цель и уровень</h3><p>На пробном уроке выясняем, куда вы хотите прийти, и с чего стартуем.</p></div>
+      <div class="step" data-reveal><span class="num">02</span><h3>Занимаемся по вашей программе</h3><p>Живые диалоги, актуальная лексика, разбор ошибок мягко и по делу. Материалы — моя забота.</p></div>
+      <div class="step" data-reveal><span class="num">03</span><h3>Закрепляем и видим прогресс</h3><p>Небольшие задания без перегруза и регулярная обратная связь — вы чувствуете рост.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHER -->
+<section class="sect" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo" data-reveal>
+      <span class="monogram" aria-hidden="true">ЕР</span>
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5"/></svg>
+        <div><b>Диплом лингвиста · C2</b><span>сертифицированный преподаватель</span></div>
+      </div>
+    </div>
+    <div class="about">
+      <span class="eyebrow" data-reveal>О преподавателе</span>
+      <h2 data-reveal>Меня зовут Елена. Я влюбляю в английский</h2>
+      <div class="body" data-reveal>
+        <p>11 лет преподаю, более <b>600 учеников</b> — от школьников до руководителей. Жила в языковой среде, поэтому учу живому английскому, а не «учебниковому».</p>
+        <p>Моя главная задача — чтобы вы <b>перестали бояться говорить</b>. На уроках тепло, без осуждения за ошибки: ошибка — это и есть процесс обучения.</p>
+      </div>
+      <div class="creds" data-reveal>
+        <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>Высшее лингвистическое</span>
+        <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Уровень C2</span>
+        <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>11 лет практики</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="sect" id="plans">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>Цены</span>
+      <h2 data-reveal>Прозрачно и без сюрпризов</h2>
+      <p data-reveal>Первый пробный урок — бесплатно. Пакеты выгоднее разовых занятий.</p>
+    </div>
+    <div class="plans">
+      <div class="plan" data-reveal>
+        <h3>Разовое занятие</h3>
+        <p class="desc">Попробовать или заниматься по настроению.</p>
+        <div class="price">1 200 ₽ <span>/ 60 минут</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Индивидуальный урок 60 минут</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Материалы включены</li>
+        </ul>
+        <a href="#cta" class="btn btn-ghost">Записаться</a>
+      </div>
+      <div class="plan featured" data-reveal>
+        <span class="tag">Выгодно</span>
+        <h3>Пакет 8 занятий</h3>
+        <p class="desc">Оптимальный ритм для стабильного прогресса.</p>
+        <div class="price">8 800 ₽ <span>/ 8 уроков</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>1 100 ₽ за урок — выгоднее</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Персональная программа</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Поддержка между уроками в чате</li>
+        </ul>
+        <a href="#cta" class="btn btn-primary">Выбрать пакет</a>
+      </div>
+      <div class="plan" data-reveal>
+        <h3>Интенсив «Прорыв»</h3>
+        <p class="desc">Быстрый рывок к цели за месяц.</p>
+        <div class="price">18 000 ₽ <span>/ 16 уроков</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Занятия 4 раза в неделю</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Максимум разговорной практики</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Приоритетное расписание</li>
+        </ul>
+        <a href="#cta" class="btn btn-ghost">Обсудить</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTI -->
+<section class="sect testi" id="testi">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>Отзывы учеников</span>
+      <h2 data-reveal>Как меняется английский после занятий</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="quote" data-reveal>
+        <span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg></span>
+        <p>«Год ходила к разным репетиторам и молчала. С Еленой заговорила через месяц — на работе провела первый созвон с иностранцами и меня поняли!»</p>
+        <div class="who"><span class="av">Н</span><div><b>Наталья</b><span>английский для работы</span></div></div>
+      </div>
+      <div class="quote" data-reveal>
+        <span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg></span>
+        <p>«Готовились к IELTS, сдал на 7.5 — выше, чем рассчитывал. Всё чётко по стратегии, без лишней воды. Огромное спасибо!»</p>
+        <div class="who"><span class="av">М</span><div><b>Максим</b><span>подготовка к IELTS</span></div></div>
+      </div>
+      <div class="quote" data-reveal>
+        <span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg></span>
+        <p>«Занимаемся для переезда всей семьёй. Дети ждут уроки как праздник, а я наконец не боюсь говорить с местными. Тёплый и профессиональный подход».</p>
+        <div class="who"><span class="av">И</span><div><b>Ирина</b><span>английский для переезда</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sect" id="faq">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>Частые вопросы</span>
+      <h2 data-reveal>Отвечаю честно</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq" data-reveal><summary>У меня совсем нулевой уровень, не поздно начать?<span class="pl" aria-hidden="true"></span></summary><div class="ans">Никогда не поздно. С нуля начинать даже проще — нет груза «неправильно выученного». Двигаемся мягко, с маленькими победами на каждом уроке.</div></details>
+      <details class="faq" data-reveal><summary>Как проходит бесплатный пробный урок?<span class="pl" aria-hidden="true"></span></summary><div class="ans">Это 30–40 минут: знакомимся, я определяю ваш уровень, мы обсуждаем цель и вы понимаете, комфортно ли вам со мной заниматься. Никаких обязательств.</div></details>
+      <details class="faq" data-reveal><summary>Я стесняюсь говорить и боюсь ошибок.<span class="pl" aria-hidden="true"></span></summary><div class="ans">Это самое частое и нормальное. На моих уроках безопасно: я не ругаю за ошибки, а помогаю. Барьер уходит быстрее, чем вы думаете.</div></details>
+      <details class="faq" data-reveal><summary>Что если придётся пропустить занятие?<span class="pl" aria-hidden="true"></span></summary><div class="ans">Предупредите заранее — перенесём без потери урока. Я понимаю, что у всех работа и жизнь, и подстраиваюсь под ваше расписание.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="wrap">
+    <div class="cta-card">
+      <span class="glow" aria-hidden="true"></span>
+      <div class="cta-inner">
+        <div>
+          <h2 data-reveal>Запишитесь на бесплатный пробный урок</h2>
+          <p class="lede" data-reveal>Познакомимся, определим ваш уровень и цель. Вы сразу почувствуете, каким может быть английский без стресса.</p>
+          <div class="cta-perks" data-reveal>
+            <div class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Первый урок — бесплатно</div>
+            <div class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Удобное время под ваш график</div>
+            <div class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Ответ в течение дня</div>
+          </div>
+        </div>
+        <form id="leadForm" novalidate>
+          <div class="form-body" id="formBody">
+            <h3>Записаться на пробный урок</h3>
+            <p class="sub">Заполните — и я свяжусь с вами.</p>
+            <div class="field"><label for="name">Ваше имя</label><input id="name" name="name" type="text" placeholder="Имя" required autocomplete="name"></div>
+            <div class="field"><label for="phone">Телефон или Telegram</label><input id="phone" name="phone" type="text" placeholder="+7 900 000-00-00 / @username" required autocomplete="tel"></div>
+            <div class="field"><label for="goal">Цель обучения</label>
+              <select id="goal" name="goal"><option value="">Выберите</option><option>Разговорный</option><option>Для работы</option><option>Переезд</option><option>Экзамен (IELTS/TOEFL)</option><option>С нуля / для себя</option></select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Отправить заявку</button>
+            <p class="fineprint">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h3>Заявка отправлена!</h3>
+            <p>Спасибо! Я свяжусь с вами в течение дня и предложу время для пробного урока.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M12 5v14M8 19h8"/></svg></span><span>Елена Ромашова<small>Преподаватель английского</small></span></a>
+        <p>Индивидуальный английский онлайн под вашу цель. Тепло, без зубрёжки и страха ошибиться.</p>
+      </div>
+      <div class="foot-col"><h4>Разделы</h4><a href="#formats">Форматы</a><a href="#method">Как проходит</a><a href="#plans">Цены</a><a href="#faq">Вопросы</a></div>
+      <div class="foot-col"><h4>Контакты</h4><a href="#cta">Пробный урок</a><a href="#">Telegram</a><a href="#">WhatsApp</a><a href="#">example@mail.ru</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Елена Ромашова. Английский язык онлайн.</span>
+      <span>Дизайн и разработка — <a href="#">WEB-Control</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce){ document.documentElement.classList.add("reveal-ready"); }
+  var header = document.querySelector("header");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 20); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  var burger = document.getElementById("burger"), menu = document.getElementById("mobileMenu");
+  burger.addEventListener("click", function(){ var o=menu.classList.toggle("open"); burger.setAttribute("aria-expanded", o?"true":"false"); });
+  menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }); });
+  var items = document.querySelectorAll("[data-reveal]");
+  items.forEach(function(el){ var p=el.parentNode; if(!p) return; var sibs=Array.prototype.filter.call(p.children,function(c){return c.hasAttribute&&c.hasAttribute("data-reveal");}); var idx=sibs.indexOf(el); if(idx>0) el.style.transitionDelay=(Math.min(idx,6)*0.07).toFixed(2)+"s"; });
+  if(reduce || !("IntersectionObserver" in window)){ items.forEach(function(el){ el.classList.add("in"); }); }
+  else { var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12,rootMargin:"0px 0px -8% 0px"}); items.forEach(function(el){io.observe(el);}); }
+  window.addEventListener("load", function(){ setTimeout(function(){ var vh=window.innerHeight||800; document.querySelectorAll("[data-reveal]:not(.in)").forEach(function(el){ if(el.getBoundingClientRect().top<vh*1.15) el.classList.add("in"); }); }, 350); });
+  var counters=document.querySelectorAll("[data-count]");
+  function ac(el){var t=parseInt(el.getAttribute("data-count"),10),s=el.getAttribute("data-suffix")||"";if(reduce){el.textContent=t+s;return;}var st=null;function tk(ts){if(!st)st=ts;var p=Math.min((ts-st)/1400,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(t*e)+s;if(p<1)requestAnimationFrame(tk);}requestAnimationFrame(tk);}
+  if("IntersectionObserver" in window){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ac(e.target);co.unobserve(e.target);}});},{threshold:.6});counters.forEach(function(el){co.observe(el);});}else{counters.forEach(ac);}
+  var faqs=document.querySelectorAll(".faq");
+  faqs.forEach(function(f){f.addEventListener("toggle",function(){if(f.open){faqs.forEach(function(o){if(o!==f)o.open=false;});}});});
+  var form=document.getElementById("leadForm");
+  form.addEventListener("submit",function(e){e.preventDefault();var n=form.name.value.trim(),ph=form.phone.value.trim();if(!n||!ph){(n?form.phone:form.name).focus();form.querySelectorAll("input[required]").forEach(function(i){i.style.borderColor=i.value.trim()?"":"#C4433B";});return;}document.getElementById("formBody").style.display="none";document.getElementById("formSuccess").classList.add("show");});
+  form.querySelectorAll("input").forEach(function(i){i.addEventListener("input",function(){i.style.borderColor="";});});
+})();
+</script>
+</body>
+</html>

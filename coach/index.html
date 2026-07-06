@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дмитрий Кравцов — коуч по карьере, лидерству и доходу</title>
+<meta name="description" content="Помогаю руководителям и специалистам выйти из тупика и на новый уровень в карьере и доходе за 3 месяца. Диагностическая сессия, коучинговые программы, VIP-сопровождение. Онлайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0F14;
+    --surface:#141821;
+    --surface-2:#1B202B;
+    --ink:#F1F3EF;
+    --ink-soft:#A7ADB8;
+    --muted:#6C7280;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.14);
+    --accent:#38E0A1;
+    --accent-2:#25C489;
+    --accent-tint:rgba(56,224,161,.12);
+    --gold:#F2C14E;
+    --shadow-md:0 12px 34px rgba(0,0,0,.45);
+    --shadow-lg:0 30px 70px rgba(0,0,0,.55);
+    --glow:0 0 0 1px rgba(56,224,161,.2),0 10px 40px rgba(56,224,161,.18);
+    --r-sm:12px; --r-md:18px; --r-lg:26px; --r-xl:34px;
+    --maxw:1160px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font-display:"Sora",system-ui,sans-serif;
+    --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--bg);
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.06;letter-spacing:-.02em;margin:0}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--accent-tint);color:var(--accent)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent)}
+  .eyebrow::before{content:"";width:24px;height:1.5px;background:var(--accent);display:inline-block}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-body);
+    font-size:16px;font-weight:600;cursor:pointer;padding:15px 26px;border-radius:12px;border:1.5px solid transparent;
+    transition:transform .18s var(--ease),box-shadow .25s var(--ease),background .2s,color .2s,border-color .2s;line-height:1;white-space:nowrap}
+  .btn svg{width:18px;height:18px}
+  .btn-primary{background:var(--accent);color:#08110C;box-shadow:var(--glow)}
+  .btn-primary:hover{background:var(--accent-2);transform:translateY(-2px);box-shadow:0 0 0 1px rgba(56,224,161,.3),0 16px 44px rgba(56,224,161,.28)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .btn-lg{padding:18px 32px;font-size:17px}
+  a:focus-visible,button:focus-visible{outline:3px solid rgba(56,224,161,.5);outline-offset:3px;border-radius:10px}
+
+  /* HEADER */
+  header{position:sticky;top:0;z-index:100;transition:background .3s,border-color .3s,backdrop-filter .3s;
+    background:rgba(13,15,20,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(13,15,20,.86);border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-.02em}
+  .brand .mark{width:40px;height:40px;flex:none;border-radius:11px;background:linear-gradient(140deg,var(--accent),#189d6b);display:grid;place-items:center;color:#08110C;box-shadow:var(--glow)}
+  .brand .mark svg{width:22px;height:22px}
+  .brand small{display:block;font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .nav-links{display:flex;align-items:center;gap:32px}
+  .nav-links a{font-size:15px;font-weight:500;color:var(--ink-soft);transition:color .2s}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .burger{display:none;width:44px;height:44px;border:1px solid var(--line-2);background:var(--surface);border-radius:11px;cursor:pointer;align-items:center;justify-content:center;color:var(--ink)}
+  .burger svg{width:22px;height:22px}
+  .mobile-menu{display:none;flex-direction:column;padding:12px 24px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
+  .mobile-menu a{padding:13px 8px;font-size:17px;font-weight:500;border-bottom:1px solid var(--line);color:var(--ink)}
+  .mobile-menu a:last-child{border-bottom:none}
+  .mobile-menu .btn{margin-top:12px}
+  .mobile-menu.open{display:flex}
+
+  /* HERO */
+  .hero{position:relative;padding:76px 0 92px;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:720px;height:720px;border-radius:50%;top:-320px;right:-160px;
+    background:radial-gradient(circle,rgba(56,224,161,.16),transparent 62%);filter:blur(20px);z-index:0}
+  .grid-lines{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(120% 80% at 50% 0,#000,transparent 70%);opacity:.5;z-index:0}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+  .hero h1{font-size:clamp(40px,6vw,66px);letter-spacing:-.03em;font-weight:800}
+  .hero h1 .hl{color:var(--accent)}
+  .hero .lede{margin-top:22px;font-size:clamp(17px,2vw,20px);color:var(--ink-soft);max-width:36ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-trust{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap}
+  .hero-trust .stat b{font-family:var(--font-display);font-size:32px;font-weight:700;display:block;line-height:1;color:#fff}
+  .hero-trust .stat span{font-size:13.5px;color:var(--muted)}
+  .hero-trust .stat + .stat{padding-left:28px;border-left:1px solid var(--line-2)}
+
+  .orbit{position:relative}
+  .orbit-card{position:relative;aspect-ratio:1/1.12;border-radius:var(--r-xl);overflow:hidden;
+    background:radial-gradient(120% 100% at 20% 0,#1F2733,#111620 60%,#0C1016);border:1px solid var(--line-2);box-shadow:var(--shadow-lg)}
+  .orbit-card .monogram{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:120px;color:rgba(255,255,255,.06)}
+  .orbit-svg{position:absolute;inset:0;margin:auto;width:82%;height:82%}
+  .orbit .chip{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(20,24,33,.86);backdrop-filter:blur(8px);
+    padding:12px 15px;border-radius:13px;border:1px solid var(--line-2);box-shadow:var(--shadow-md);font-size:14px;font-weight:600}
+  .orbit .chip svg{width:18px;height:18px;color:var(--accent)}
+  .chip-1{top:24px;left:-20px}
+  .chip-2{bottom:96px;right:-24px}
+  .chip-3{bottom:-14px;left:28px;background:var(--accent);color:#08110C;border-color:transparent}
+
+  /* SECTION */
+  .sect{padding:92px 0;position:relative}
+  .sect-head{max-width:660px;margin-bottom:52px}
+  .sect-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sect-head h2{font-size:clamp(30px,4.2vw,46px);margin-top:16px}
+  .sect-head p{margin-top:16px;font-size:18px;color:var(--ink-soft)}
+
+  /* STUCK */
+  .stuck-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .stuck-card{display:flex;gap:16px;padding:26px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);transition:transform .25s var(--ease),border-color .25s}
+  .stuck-card:hover{transform:translateY(-3px);border-color:var(--line-2)}
+  .stuck-card .ic{flex:none;width:46px;height:46px;border-radius:12px;background:rgba(242,193,78,.12);color:var(--gold);display:grid;place-items:center}
+  .stuck-card .ic svg{width:23px;height:23px}
+  .stuck-card h3{font-size:19px;margin-bottom:5px;font-weight:600}
+  .stuck-card p{font-size:15px;color:var(--ink-soft);line-height:1.55}
+
+  /* TRANSFORM */
+  .transform{background:linear-gradient(180deg,var(--surface),var(--bg))}
+  .tf{display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-md)}
+  .tf-col{padding:38px 34px}
+  .tf-from{background:var(--surface-2)}
+  .tf-to{background:linear-gradient(160deg,rgba(56,224,161,.1),rgba(56,224,161,.02));position:relative}
+  .tf-col .tag{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;display:inline-flex;align-items:center;gap:8px}
+  .tf-from .tag{color:var(--muted)}
+  .tf-to .tag{color:var(--accent)}
+  .tf-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:15px}
+  .tf-col li{display:flex;gap:12px;font-size:16px;line-height:1.45}
+  .tf-col li svg{flex:none;width:20px;height:20px;margin-top:2px}
+  .tf-from li{color:var(--ink-soft)}.tf-from li svg{color:var(--muted)}
+  .tf-to li svg{color:var(--accent)}
+  .tf-arrow{display:grid;place-items:center;width:74px;background:var(--bg);color:var(--accent)}
+  .tf-arrow svg{width:30px;height:30px}
+
+  /* METHOD */
+  .method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .m-card{padding:32px 28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+  .m-card:hover{transform:translateY(-6px);border-color:var(--line-2);box-shadow:var(--shadow-md)}
+  .m-card .ic{width:54px;height:54px;border-radius:14px;background:var(--accent-tint);color:var(--accent);display:grid;place-items:center;margin-bottom:20px}
+  .m-card .ic svg{width:27px;height:27px}
+  .m-card h3{font-size:21px;margin-bottom:10px;font-weight:600}
+  .m-card p{font-size:15.5px;color:var(--ink-soft);line-height:1.55}
+
+  /* METRICS */
+  .metrics{background:var(--accent);color:#08110C}
+  .metrics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+  .metric b{font-family:var(--font-display);font-size:clamp(40px,6vw,60px);font-weight:800;display:block;line-height:1;letter-spacing:-.03em}
+  .metric span{font-size:16px;font-weight:500;margin-top:8px;display:block;color:rgba(8,17,12,.72)}
+  .metric + .metric{border-left:1px solid rgba(8,17,12,.14)}
+
+  /* PROGRAMS */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .plan{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 28px;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+  .plan:hover{transform:translateY(-6px);border-color:var(--line-2);box-shadow:var(--shadow-md)}
+  .plan.featured{border-color:rgba(56,224,161,.5);box-shadow:var(--glow);position:relative;background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+  .plan .tag{position:absolute;top:20px;right:20px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#08110C;background:var(--accent);padding:6px 12px;border-radius:999px}
+  .plan h3{font-size:22px;margin-bottom:6px}
+  .plan .desc{font-size:14.5px;color:var(--ink-soft);min-height:44px}
+  .plan .price{font-family:var(--font-display);font-size:36px;font-weight:700;margin:20px 0 4px;color:#fff;display:flex;align-items:baseline;gap:6px}
+  .plan .price span{font-size:15px;font-weight:500;color:var(--muted);font-family:var(--font-body)}
+  .plan ul{list-style:none;padding:0;margin:22px 0 26px;display:flex;flex-direction:column;gap:12px}
+  .plan li{display:flex;gap:11px;font-size:15px;line-height:1.45;color:var(--ink-soft)}
+  .plan li svg{flex:none;width:20px;height:20px;color:var(--accent);margin-top:1px}
+  .plan .btn{margin-top:auto;width:100%}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:center}
+  .about-photo{aspect-ratio:1/1.15;border-radius:var(--r-xl);background:radial-gradient(120% 100% at 30% 0,#232C39,#12161F);position:relative;overflow:hidden;border:1px solid var(--line-2);box-shadow:var(--shadow-lg)}
+  .about-photo .monogram{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:130px;color:rgba(255,255,255,.06)}
+  .about-photo .badge{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(20,24,33,.82);backdrop-filter:blur(8px);border:1px solid var(--line-2);border-radius:16px;padding:16px 18px;display:flex;gap:12px;align-items:center}
+  .about-photo .badge svg{width:30px;height:30px;color:var(--accent);flex:none}
+  .about-photo .badge b{display:block;font-size:15px}
+  .about-photo .badge span{font-size:13px;color:var(--ink-soft)}
+  .about h2{font-size:clamp(30px,4.2vw,46px)}
+  .about .body{margin-top:20px;font-size:17.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:15px}
+  .about .body b{color:var(--ink);font-weight:600}
+  .creds{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .creds .cred{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;background:var(--surface);border:1px solid var(--line);padding:10px 15px;border-radius:999px}
+  .creds .cred svg{width:17px;height:17px;color:var(--accent)}
+
+  /* TESTIMONIALS */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 28px;display:flex;flex-direction:column}
+  .quote .stars{display:flex;gap:3px;color:var(--gold);margin-bottom:16px}
+  .quote .stars svg{width:18px;height:18px}
+  .quote p{font-size:16.5px;line-height:1.6;color:var(--ink)}
+  .quote .who{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .quote .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(140deg,var(--accent),#189d6b);color:#08110C;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:18px;flex:none}
+  .quote .who b{display:block;font-size:15px}
+  .quote .who span{font-size:13px;color:var(--muted)}
+
+  /* FAQ */
+  .faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .faq{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;transition:border-color .25s}
+  .faq[open]{border-color:var(--line-2)}
+  .faq summary{list-style:none;cursor:pointer;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:600;font-size:17.5px;font-family:var(--font-display)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .pl{flex:none;width:26px;height:26px;position:relative}
+  .faq summary .pl::before,.faq summary .pl::after{content:"";position:absolute;background:var(--accent);border-radius:2px;top:50%;left:50%;transform:translate(-50%,-50%)}
+  .faq summary .pl::before{width:15px;height:2px}
+  .faq summary .pl::after{width:2px;height:15px;transition:transform .3s var(--ease)}
+  .faq[open] summary .pl::after{transform:translate(-50%,-50%) scaleY(0)}
+  .faq .ans{padding:0 24px 24px;color:var(--ink-soft);font-size:16px;line-height:1.6}
+
+  /* CTA */
+  .cta{padding:96px 0}
+  .cta-card{position:relative;background:radial-gradient(120% 120% at 80% 0,#1B2430,#0F1319);border:1px solid var(--line-2);border-radius:var(--r-xl);padding:56px;overflow:hidden;box-shadow:var(--shadow-lg)}
+  .cta-card .glow2{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(56,224,161,.22),transparent 65%);top:-200px;right:-120px}
+  .cta-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .cta-inner h2{font-size:clamp(28px,3.8vw,42px)}
+  .cta-inner .lede{color:var(--ink-soft);margin-top:16px;font-size:18px}
+  .cta-perks{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+  .cta-perks .p{display:flex;gap:11px;align-items:center;color:var(--ink);font-size:15.5px}
+  .cta-perks svg{width:20px;height:20px;color:var(--accent);flex:none}
+  form{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:30px}
+  form h3{font-size:22px;margin-bottom:6px}
+  form .sub{font-size:14.5px;color:var(--muted);margin-bottom:22px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+  .field input,.field select{width:100%;padding:14px 16px;border:1.5px solid var(--line-2);border-radius:12px;font-family:var(--font-body);font-size:16px;color:var(--ink);background:var(--surface-2);transition:border-color .2s,box-shadow .2s}
+  .field input::placeholder{color:var(--muted)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(56,224,161,.14)}
+  form .btn{width:100%;margin-top:6px}
+  form .fineprint{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:center;line-height:1.5}
+  .form-success{display:none;text-align:center;padding:28px 10px}
+  .form-success.show{display:block;animation:pop .5s var(--ease)}
+  @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+  .form-success .ok{width:64px;height:64px;border-radius:50%;background:var(--accent-tint);color:var(--accent);display:grid;place-items:center;margin:0 auto 18px}
+  .form-success .ok svg{width:32px;height:32px}
+  .form-success h3{margin-bottom:8px}
+  .form-success p{color:var(--ink-soft);font-size:15.5px}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);padding:54px 0 34px}
+  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+  .foot-brand{max-width:340px}
+  .foot-brand .brand{margin-bottom:14px}
+  .foot-brand p{font-size:14.5px;color:var(--ink-soft)}
+  .foot-col h4{font-family:var(--font-body);font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px;font-weight:600}
+  .foot-col a{display:block;font-size:15px;color:var(--ink-soft);margin-bottom:10px;transition:color .2s}
+  .foot-col a:hover{color:var(--accent)}
+  .foot-bottom{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+  .foot-bottom a{color:var(--accent);font-weight:600}
+
+  /* REVEAL */
+  .reveal-ready [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  [data-reveal].in{opacity:1;transform:none}
+
+  /* RESPONSIVE */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:46px}
+    .orbit{max-width:400px;margin:0 auto}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .about-photo{max-width:380px;margin:0 auto}
+    .cta-inner{grid-template-columns:1fr;gap:32px}
+    .method-grid{grid-template-columns:1fr}
+    .plans{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+    .plan.featured{order:-1}
+    .testi-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+    .stuck-grid{grid-template-columns:1fr}
+    .tf{grid-template-columns:1fr}
+    .tf-arrow{width:auto;padding:14px;transform:rotate(90deg)}
+    .metrics-grid{grid-template-columns:1fr;gap:24px}
+    .metric + .metric{border-left:none;border-top:1px solid rgba(8,17,12,.14);padding-top:24px}
+  }
+  @media (max-width:680px){
+    body{font-size:16px}
+    .nav-links{display:none}.nav-cta .btn-ghost{display:none}.burger{display:flex}
+    .sect{padding:64px 0}.cta-card{padding:32px 22px}
+    .hero-trust .stat + .stat{padding-left:22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto!important}
+    .reveal-ready [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Дмитрий Кравцов, коуч">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></span>
+      <span>Дмитрий Кравцов<small>Коуч · карьера и лидерство</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="#stuck">Для кого</a>
+      <a href="#method">Метод</a>
+      <a href="#programs">Программы</a>
+      <a href="#about">Обо мне</a>
+      <a href="#testi">Отзывы</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#faq" class="btn btn-ghost">Вопросы</a>
+      <a href="#cta" class="btn btn-primary">Диагностика</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#stuck">Для кого</a><a href="#method">Метод</a><a href="#programs">Программы</a>
+    <a href="#about">Обо мне</a><a href="#testi">Отзывы</a><a href="#faq">Вопросы</a>
+    <a href="#cta" class="btn btn-primary">Записаться на диагностику</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="grid-lines" aria-hidden="true"></span>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow" data-reveal>Коучинг для руководителей и специалистов</span>
+      <h1 data-reveal>Перестань буксовать. Выйди на <span class="hl">новый уровень</span> в карьере и доходе</h1>
+      <p class="lede" data-reveal>Работаю с теми, кто уперся в потолок и устал «стараться сильнее». За 3 месяца — ясная стратегия, другое мышление и конкретный рост, а не мотивационные лозунги.</p>
+      <div class="hero-cta" data-reveal>
+        <a href="#cta" class="btn btn-primary btn-lg">Бесплатная диагностическая сессия</a>
+        <a href="#method" class="btn btn-ghost btn-lg">Как это работает
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust" data-reveal>
+        <div class="stat"><b data-count="9">0</b><span>лет в коучинге</span></div>
+        <div class="stat"><b data-count="400" data-suffix="+">0</b><span>клиентов</span></div>
+        <div class="stat"><b data-count="2" data-prefix="×">0</b><span>средний рост дохода</span></div>
+      </div>
+    </div>
+
+    <div class="orbit" data-reveal>
+      <div class="orbit-card">
+        <span class="monogram" aria-hidden="true">ДК</span>
+        <svg class="orbit-svg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <circle cx="100" cy="100" r="42" stroke="rgba(56,224,161,.5)" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="66" stroke="rgba(255,255,255,.12)" stroke-width="1" stroke-dasharray="2 6"/>
+          <circle cx="100" cy="100" r="88" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+          <circle cx="100" cy="34" r="5" fill="var(--accent)"/>
+          <circle cx="166" cy="100" r="3.5" fill="rgba(255,255,255,.5)"/>
+          <circle cx="100" cy="166" r="3.5" fill="rgba(255,255,255,.35)"/>
+          <path d="M78 104l14 14 30-34" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="chip chip-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>Рост дохода</div>
+      <div class="chip chip-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2-6.3-4.6L5.7 21 8 14 2 9.6h7.6z"/></svg>Ясность целей</div>
+      <div class="chip chip-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Результат за 90 дней</div>
+    </div>
+  </div>
+</section>
+
+<!-- STUCK -->
+<section class="sect" id="stuck">
+  <div class="wrap">
+    <div class="sect-head">
+      <span class="eyebrow" data-reveal>Тебе это знакомо?</span>
+      <h2 data-reveal>Ты много работаешь, но ощущение — что стоишь на месте</h2>
+      <p data-reveal>Если узнаёшь себя хотя бы в одном — тебе не нужно «ещё больше стараться». Нужен другой угол зрения.</p>
+    </div>
+    <div class="stuck-grid">
+      <div class="stuck-card" data-reveal>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M6 20v-4M18 20V4"/></svg></span>
+        <div><h3>Уперся в потолок</h3><p>Карьера встала: новых вызовов нет, а следующий шаг не виден или пугает.</p></div>
+      </div>
+      <div class="stuck-card" data-reveal>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+        <div><h3>Работаю больше — расту меньше</h3><p>Усилий всё больше, а доход и отдача давно не растут пропорционально.</p></div>
+      </div>
+      <div class="stuck-card" data-reveal>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4a3 3 0 0 0-3 3c0 4-6 5-6 9a3 3 0 1 0 6 0M9 20h6"/><path d="M5 8l1.5 1.5M3 13h2"/></svg></span>
+        <div><h3>Выгорание и усталость</h3><p>Драйва нет, всё на силе воли. Отдых не восстанавливает, а вопросы копятся.</p></div>
+      </div>
+      <div class="stuck-card" data-reveal>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="M9.5 12l-1.5 1.5M15 9l-3.5 4"/></svg></span>
+        <div><h3>Не понимаю следующий шаг</h3><p>Вариантов много, а решимости нет. Боишься ошибиться и потому не двигаешься.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSFORM -->
+<section class="sect transform">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>Что меняется</span>
+      <h2 data-reveal>От «тяну через силу» — к «двигаюсь осознанно и с азартом»</h2>
+    </div>
+    <div class="tf" data-reveal>
+      <div class="tf-col tf-from">
+        <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>Было</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Реагирую на обстоятельства, живу в режиме тушения пожаров</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Сомневаюсь в себе и откладываю важные решения</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>Доход и статус упёрлись в потолок</li>
+        </ul>
+      </div>
+      <div class="tf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="tf-col tf-to">
+        <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>Стало</span>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Веду свою игру: ясная стратегия и приоритеты</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Принимаю решения быстро и без самокопания</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Новый уровень дохода, влияния и энергии</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="sect" id="method">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>Как я работаю</span>
+      <h2 data-reveal>Не мотивация на день, а система на годы</h2>
+      <p data-reveal>Коучинг — это не советы. Это структура, в которой ты сам находишь сильные решения и начинаешь действовать иначе.</p>
+    </div>
+    <div class="method-grid">
+      <div class="m-card" data-reveal>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+        <h3>Диагностика точки А</h3>
+        <p>Честно смотрим, где ты сейчас: цели, ресурсы, что тормозит на самом деле. Без иллюзий.</p>
+      </div>
+      <div class="m-card" data-reveal>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2-6.3-4.6L5.7 21 8 14 2 9.6h7.6z"/></svg></span>
+        <h3>Стратегия точки Б</h3>
+        <p>Формулируем цель, к которой действительно хочется, и раскладываем путь на понятные этапы.</p>
+      </div>
+      <div class="m-card" data-reveal>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></span>
+        <h3>Действие и поддержка</h3>
+        <p>Еженедельные сессии, работа с мышлением и сопротивлением, контроль результата на реальных шагах.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="sect metrics">
+  <div class="wrap">
+    <div class="metrics-grid">
+      <div class="metric" data-reveal><b data-count="400" data-suffix="+">0</b><span>клиентов прошли программы</span></div>
+      <div class="metric" data-reveal><b data-count="2" data-prefix="×">0</b><span>средний рост дохода за год</span></div>
+      <div class="metric" data-reveal><b data-count="92" data-suffix="%">0</b><span>доходят до цели программы</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="sect" id="programs">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>Программы</span>
+      <h2 data-reveal>Выбери глубину работы</h2>
+      <p data-reveal>Всё онлайн, в удобном формате видеосессий. Начать можно с бесплатной диагностики.</p>
+    </div>
+    <div class="plans">
+      <div class="plan" data-reveal>
+        <h3>Разовая сессия</h3>
+        <p class="desc">Распутать конкретный запрос здесь и сейчас.</p>
+        <div class="price">5 000 ₽ <span>/ 90 минут</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Глубокая проработка одной темы</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Конкретные шаги на выходе</li>
+        </ul>
+        <a href="#cta" class="btn btn-ghost">Записаться</a>
+      </div>
+
+      <div class="plan featured" data-reveal>
+        <span class="tag">Хит</span>
+        <h3>Программа «Прорыв»</h3>
+        <p class="desc">3 месяца системной трансформации.</p>
+        <div class="price">60 000 ₽ <span>/ 3 месяца</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>12 индивидуальных сессий</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Стратегия и план на 90 дней</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Поддержка между сессиями в чате</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Инструменты и практики на каждый этап</li>
+        </ul>
+        <a href="#cta" class="btn btn-primary">Выбрать программу</a>
+      </div>
+
+      <div class="plan" data-reveal>
+        <h3>VIP-сопровождение</h3>
+        <p class="desc">Максимальная вовлечённость и доступ.</p>
+        <div class="price">150 000 ₽ <span>/ 6 месяцев</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Всё из программы «Прорыв» ×2</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Личный доступ и быстрые созвоны</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Разбор ключевых решений в моменте</li>
+        </ul>
+        <a href="#cta" class="btn btn-ghost">Обсудить</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sect" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo" data-reveal>
+      <span class="monogram" aria-hidden="true">ДК</span>
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+        <div><b>Сертифицированный коуч</b><span>карьера · лидерство · доход</span></div>
+      </div>
+    </div>
+    <div class="about">
+      <span class="eyebrow" data-reveal>Обо мне</span>
+      <h2 data-reveal>Я Дмитрий. Помогаю сильным людям стать ещё сильнее</h2>
+      <div class="body" data-reveal>
+        <p>9 лет в коучинге, за плечами <b>больше 400 клиентов</b> — руководители, предприниматели, специалисты, которые хотели не «просто работать», а расти. Сам прошёл путь от выгорания до дела, которое зажигает.</p>
+        <p>Я не раздаю мотивационных лозунгов. Моя работа — <b>помочь тебе увидеть свои слепые зоны</b>, собрать стратегию и довести до результата, отвечая за него вместе с тобой.</p>
+      </div>
+      <div class="creds" data-reveal>
+        <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Сертифицированный коуч</span>
+        <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>9 лет практики</span>
+        <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20h5v-2a4 4 0 0 0-3-3.9M9 20H2v-2a4 4 0 0 1 3-3.9M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>400+ клиентов</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sect" id="testi">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>Отзывы</span>
+      <h2 data-reveal>Что говорят клиенты</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="quote" data-reveal>
+        <span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg></span>
+        <p>«Пришёл с выгоранием и мыслью уходить из профессии. За 3 месяца пересобрал приоритеты, получил повышение и, главное, вернул интерес к работе».</p>
+        <div class="who"><span class="av">А</span><div><b>Алексей</b><span>руководитель отдела</span></div></div>
+      </div>
+      <div class="quote" data-reveal>
+        <span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg></span>
+        <p>«Дмитрий не даёт готовых ответов — он задаёт вопросы, после которых всё встаёт на места. Запустила своё дело, о котором думала пять лет».</p>
+        <div class="who"><span class="av">О</span><div><b>Ольга</b><span>предприниматель</span></div></div>
+      </div>
+      <div class="quote" data-reveal>
+        <span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg></span>
+        <p>«За полгода вырос в доходе вдвое и перестал жить в тревоге. Это была не магия, а системная работа. Лучшая инвестиция в себя».</p>
+        <div class="who"><span class="av">И</span><div><b>Иван</b><span>IT-директор</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sect" id="faq">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>Частые вопросы</span>
+      <h2 data-reveal>Отвечаю прямо</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq" data-reveal><summary>Чем коучинг отличается от психотерапии?<span class="pl" aria-hidden="true"></span></summary><div class="ans">Терапия чаще работает с прошлым и состоянием, коучинг — с настоящим и будущим: цели, решения, действия. Я не «лечу», а помогаю двигаться к результату. При запросе на терапию — честно порекомендую специалиста.</div></details>
+      <details class="faq" data-reveal><summary>Как проходит диагностическая сессия и правда ли она бесплатная?<span class="pl" aria-hidden="true"></span></summary><div class="ans">Да, первая встреча бесплатна и ни к чему не обязывает. За 30–40 минут мы разберём твой запрос, я покажу, чем могу быть полезен, и вместе решим, подходим ли мы друг другу.</div></details>
+      <details class="faq" data-reveal><summary>Нет времени на длинную программу. Что делать?<span class="pl" aria-hidden="true"></span></summary><div class="ans">Можно начать с разовой сессии под конкретный запрос. Но настоящие изменения — это система: программа как раз рассчитана на плотный, но реалистичный ритм одной сессии в неделю.</div></details>
+      <details class="faq" data-reveal><summary>Вы гарантируете результат?<span class="pl" aria-hidden="true"></span></summary><div class="ans">Честно: результат — это совместная работа. Я гарантирую профессиональный процесс, включённость и структуру. Готовность действовать — за тобой. Именно поэтому 92% доходят до цели программы.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="wrap">
+    <div class="cta-card">
+      <span class="glow2" aria-hidden="true"></span>
+      <div class="cta-inner">
+        <div>
+          <h2 data-reveal>Сделай первый шаг — запишись на бесплатную диагностику</h2>
+          <p class="lede" data-reveal>30 минут честного разговора о том, где ты сейчас и что тебя держит. Без продаж и давления — только польза.</p>
+          <div class="cta-perks" data-reveal>
+            <div class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Ответ в течение дня</div>
+            <div class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Первая сессия — бесплатно</div>
+            <div class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Полная конфиденциальность</div>
+          </div>
+        </div>
+        <form id="leadForm" novalidate>
+          <div class="form-body" id="formBody">
+            <h3>Записаться на диагностику</h3>
+            <p class="sub">Заполни — и я свяжусь с тобой лично.</p>
+            <div class="field"><label for="name">Как тебя зовут</label><input id="name" name="name" type="text" placeholder="Имя" required autocomplete="name"></div>
+            <div class="field"><label for="phone">Телефон или Telegram</label><input id="phone" name="phone" type="text" placeholder="+7 900 000-00-00 / @username" required autocomplete="tel"></div>
+            <div class="field"><label for="goal">Главный запрос</label>
+              <select id="goal" name="goal">
+                <option value="">Выбери</option><option>Рост в карьере</option><option>Больше дохода</option>
+                <option>Выгорание / энергия</option><option>Смена направления</option><option>Другое</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Отправить заявку</button>
+            <p class="fineprint">Нажимая кнопку, ты соглашаешься на обработку персональных данных.</p>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h3>Заявка отправлена!</h3>
+            <p>Спасибо за доверие. Я свяжусь с тобой в течение дня и предложу удобное время.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></span>
+          <span>Дмитрий Кравцов<small>Коуч · карьера и лидерство</small></span>
+        </a>
+        <p>Помогаю руководителям и специалистам выйти на новый уровень в карьере, доходе и качестве жизни.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Разделы</h4>
+        <a href="#method">Метод</a><a href="#programs">Программы</a><a href="#about">Обо мне</a><a href="#faq">Вопросы</a>
+      </div>
+      <div class="foot-col">
+        <h4>Контакты</h4>
+        <a href="#cta">Записаться на диагностику</a><a href="#">Telegram</a><a href="#">Instagram</a><a href="#">example@mail.ru</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Дмитрий Кравцов. Коучинг карьеры и лидерства.</span>
+      <span>Дизайн и разработка — <a href="#">WEB-Control</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce){ document.documentElement.classList.add("reveal-ready"); }
+
+  var header = document.querySelector("header");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 20); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("mobileMenu");
+  burger.addEventListener("click", function(){
+    var open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true":"false");
+  });
+  menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }); });
+
+  var items = document.querySelectorAll("[data-reveal]");
+  items.forEach(function(el){
+    var p = el.parentNode; if(!p) return;
+    var sibs = Array.prototype.filter.call(p.children, function(c){ return c.hasAttribute && c.hasAttribute("data-reveal"); });
+    var idx = sibs.indexOf(el);
+    if(idx > 0) el.style.transitionDelay = (Math.min(idx,6)*0.07).toFixed(2) + "s";
+  });
+  if(reduce || !("IntersectionObserver" in window)){
+    items.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:.12, rootMargin:"0px 0px -8% 0px"});
+    items.forEach(function(el){ io.observe(el); });
+  }
+  window.addEventListener("load", function(){
+    setTimeout(function(){
+      var vh = window.innerHeight || 800;
+      document.querySelectorAll("[data-reveal]:not(.in)").forEach(function(el){
+        if(el.getBoundingClientRect().top < vh * 1.15) el.classList.add("in");
+      });
+    }, 350);
+  });
+
+  var counters = document.querySelectorAll("[data-count]");
+  function animateCount(el){
+    var target = parseInt(el.getAttribute("data-count"),10);
+    var suffix = el.getAttribute("data-suffix") || "";
+    var prefix = el.getAttribute("data-prefix") || "";
+    if(reduce){ el.textContent = prefix + target + suffix; return; }
+    var start=null, dur=1400;
+    function tick(ts){ if(!start) start=ts; var p=Math.min((ts-start)/dur,1); var e=1-Math.pow(1-p,3);
+      el.textContent = prefix + Math.round(target*e) + suffix; if(p<1) requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+  }
+  if("IntersectionObserver" in window){
+    var co = new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ animateCount(e.target); co.unobserve(e.target); } }); }, {threshold:.6});
+    counters.forEach(function(el){ co.observe(el); });
+  } else { counters.forEach(animateCount); }
+
+  var faqs = document.querySelectorAll(".faq");
+  faqs.forEach(function(f){ f.addEventListener("toggle", function(){ if(f.open){ faqs.forEach(function(o){ if(o!==f) o.open=false; }); } }); });
+
+  var form = document.getElementById("leadForm");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name=form.name.value.trim(), phone=form.phone.value.trim();
+    if(!name || !phone){ (name?form.phone:form.name).focus();
+      form.querySelectorAll("input[required]").forEach(function(i){ i.style.borderColor=i.value.trim()?"":"#F2545B"; }); return; }
+    document.getElementById("formBody").style.display="none";
+    document.getElementById("formSuccess").classList.add("show");
+  });
+  form.querySelectorAll("input").forEach(function(i){ i.addEventListener("input", function(){ i.style.borderColor=""; }); });
+})();
+</script>
+</body>
+</html>

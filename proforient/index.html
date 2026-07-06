@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анна Северина — профориентолог, психолог · помощь подростку с выбором профессии</title>
+<meta name="description" content="Профориентация для подростков 13–17 лет на основе психологии. Разбор сильных сторон, интересов и мотивации, карта профессий и ясный план поступления. Онлайн, вся Россия.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF7F2;
+    --surface:#FFFFFF;
+    --surface-2:#F4EEE4;
+    --ink:#201B16;
+    --ink-soft:#5A524A;
+    --muted:#8A8078;
+    --line:#E8E0D4;
+    --line-strong:#D8CDBC;
+    --accent:#A16207;
+    --accent-2:#C4901F;
+    --accent-tint:#F6EDDD;
+    --espresso:#241E19;
+    --sage:#465E54;
+    --sage-tint:#EAF0EC;
+    --shadow-sm:0 1px 2px rgba(36,30,25,.06),0 2px 8px rgba(36,30,25,.04);
+    --shadow-md:0 8px 24px rgba(36,30,25,.08),0 2px 8px rgba(36,30,25,.05);
+    --shadow-lg:0 24px 60px rgba(36,30,25,.14),0 8px 24px rgba(36,30,25,.08);
+    --r-sm:12px; --r-md:18px; --r-lg:28px; --r-xl:36px;
+    --maxw:1160px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+    --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --font-hand:"Caveat",cursive;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;font-family:var(--font-body);color:var(--ink);background:var(--bg);
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.1;letter-spacing:-.015em;margin:0;font-optical-sizing:auto}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--accent-tint);color:var(--accent)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent);
+  }
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--accent);display:inline-block;border-radius:2px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-family:var(--font-body);font-size:16px;font-weight:600;cursor:pointer;
+    padding:15px 26px;border-radius:999px;border:1.5px solid transparent;
+    transition:transform .18s var(--ease),box-shadow .25s var(--ease),background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
+    line-height:1;white-space:nowrap;
+  }
+  .btn svg{width:18px;height:18px}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(161,98,7,.28)}
+  .btn-primary:hover{background:#8f5606;transform:translateY(-2px);box-shadow:0 12px 26px rgba(161,98,7,.34)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--ink);background:var(--ink);color:#fff;transform:translateY(-2px)}
+  .btn-lg{padding:18px 34px;font-size:17px}
+  .btn:focus-visible{outline:3px solid rgba(161,98,7,.4);outline-offset:3px}
+  a:focus-visible,button:focus-visible{outline:3px solid rgba(161,98,7,.4);outline-offset:3px;border-radius:6px}
+
+  /* ---------- HEADER ---------- */
+  header{position:sticky;top:0;z-index:100;transition:background .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease);
+    background:rgba(250,247,242,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(250,247,242,.9);box-shadow:0 1px 0 rgba(36,30,25,.06),0 6px 20px rgba(36,30,25,.05);border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--font-display);font-weight:600;font-size:20px;letter-spacing:-.02em}
+  .brand .mark{width:38px;height:38px;flex:none;border-radius:11px;background:linear-gradient(140deg,var(--accent),#7a4d06);display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-sm)}
+  .brand .mark svg{width:21px;height:21px}
+  .brand small{display:block;font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:1px}
+  .nav-links{display:flex;align-items:center;gap:34px}
+  .nav-links a{font-size:15px;font-weight:500;color:var(--ink-soft);transition:color .2s}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .burger{display:none;width:44px;height:44px;border:1px solid var(--line-strong);background:var(--surface);border-radius:11px;cursor:pointer;align-items:center;justify-content:center}
+  .burger svg{width:22px;height:22px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:72px 0 90px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(38px,5.4vw,62px);letter-spacing:-.025em}
+  .hero h1 em{font-style:italic;color:var(--accent);font-weight:500}
+  .hero .lede{margin-top:22px;font-size:clamp(17px,2vw,20px);color:var(--ink-soft);max-width:34ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-trust{display:flex;gap:30px;margin-top:40px;flex-wrap:wrap}
+  .hero-trust .stat{position:relative}
+  .hero-trust .stat b{font-family:var(--font-display);font-size:30px;font-weight:600;display:block;line-height:1}
+  .hero-trust .stat span{font-size:13.5px;color:var(--muted);letter-spacing:.01em}
+  .hero-trust .stat + .stat{padding-left:30px;border-left:1px solid var(--line-strong)}
+
+  .portrait{position:relative}
+  .portrait-card{position:relative;aspect-ratio:4/4.6;border-radius:var(--r-xl);overflow:hidden;
+    background:linear-gradient(160deg,#EFE4D2,#E7D6BC 55%,#DcC6a4);box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.5)}
+  .portrait-card .glow{position:absolute;inset:0;background:radial-gradient(120% 90% at 78% 12%,rgba(255,255,255,.55),transparent 55%)}
+  .compass{position:absolute;inset:0;margin:auto;width:74%;height:74%;opacity:.9}
+  .monogram{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--font-display);
+    font-size:104px;font-weight:600;color:rgba(36,30,25,.14);letter-spacing:.02em}
+  .portrait .chip{position:absolute;display:flex;align-items:center;gap:10px;background:var(--surface);
+    padding:11px 15px;border-radius:14px;box-shadow:var(--shadow-md);font-size:14px;font-weight:600;border:1px solid var(--line)}
+  .portrait .chip svg{width:18px;height:18px;color:var(--accent)}
+  .chip-1{top:26px;left:-22px}
+  .chip-2{bottom:74px;right:-26px}
+  .chip-3{bottom:-16px;left:32px;background:var(--espresso);color:#fff;border-color:transparent}
+  .chip-3 .stars{display:flex;gap:2px;color:#E9B949}
+  .chip-3 .stars svg{width:14px;height:14px}
+  .blob{position:absolute;border-radius:50%;filter:blur(46px);z-index:-1;opacity:.6}
+  .blob-a{width:420px;height:420px;background:#F0D9A8;top:-120px;right:-80px;animation:float1 16s var(--ease) infinite alternate}
+  .blob-b{width:360px;height:360px;background:#DCE8E0;bottom:-140px;left:-120px;animation:float2 19s var(--ease) infinite alternate}
+  @keyframes float1{to{transform:translate(-40px,50px) scale(1.12)}}
+  @keyframes float2{to{transform:translate(50px,-30px) scale(1.1)}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{position:relative}
+  .sect{padding:90px 0}
+  .sect-head{max-width:640px;margin-bottom:52px}
+  .sect-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sect-head h2{font-size:clamp(30px,4vw,44px);margin-top:16px}
+  .sect-head p{margin-top:16px;font-size:18px;color:var(--ink-soft)}
+
+  /* ---------- PAIN ---------- */
+  .pain{background:var(--espresso);color:#F3ECE2}
+  .pain .eyebrow{color:#E9B949}
+  .pain .eyebrow::before{background:#E9B949}
+  .pain h2{color:#fff}
+  .pain .sect-head p{color:#C9BCAC}
+  .pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .pain-card{display:flex;gap:16px;padding:26px;border-radius:var(--r-md);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);transition:background .25s,transform .25s var(--ease)}
+  .pain-card:hover{background:rgba(255,255,255,.08);transform:translateY(-3px)}
+  .pain-card .ic{flex:none;width:46px;height:46px;border-radius:12px;background:rgba(233,185,73,.14);color:#E9B949;display:grid;place-items:center}
+  .pain-card .ic svg{width:23px;height:23px}
+  .pain-card h3{font-size:19px;color:#fff;margin-bottom:5px;font-weight:500}
+  .pain-card p{font-size:15px;color:#C4B7A7;line-height:1.55}
+  .pain-note{margin-top:40px;text-align:center;font-size:19px;color:#EADFCF}
+  .pain-note b{color:#E9B949;font-weight:600}
+
+  /* ---------- APPROACH ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+  .step{position:relative;padding:30px 24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+  .step:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:var(--line-strong)}
+  .step .num{font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--accent);letter-spacing:.06em}
+  .step .ic{width:52px;height:52px;border-radius:14px;background:var(--accent-tint);color:var(--accent);display:grid;place-items:center;margin:16px 0 18px}
+  .step .ic svg{width:26px;height:26px}
+  .step h3{font-size:20px;margin-bottom:8px;font-weight:600}
+  .step p{font-size:15px;color:var(--ink-soft);line-height:1.55}
+
+  /* ---------- PROGRAMS ---------- */
+  .programs{background:linear-gradient(180deg,var(--surface-2),var(--bg))}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .plan{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px 28px;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .plan:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+  .plan.featured{background:var(--espresso);color:#F3ECE2;border-color:transparent;box-shadow:var(--shadow-lg);position:relative}
+  .plan.featured h3{color:#fff}
+  .plan .tag{position:absolute;top:20px;right:20px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--espresso);background:#E9B949;padding:6px 12px;border-radius:999px}
+  .plan h3{font-size:23px;margin-bottom:6px}
+  .plan .desc{font-size:14.5px;color:var(--ink-soft);min-height:44px}
+  .plan.featured .desc{color:#C9BCAC}
+  .plan .price{font-family:var(--font-display);font-size:38px;font-weight:600;margin:20px 0 4px;display:flex;align-items:baseline;gap:6px}
+  .plan .price span{font-size:15px;font-weight:500;color:var(--muted);font-family:var(--font-body)}
+  .plan.featured .price span{color:#B7A996}
+  .plan ul{list-style:none;padding:0;margin:22px 0 26px;display:flex;flex-direction:column;gap:12px}
+  .plan li{display:flex;gap:11px;font-size:15px;line-height:1.45}
+  .plan li svg{flex:none;width:20px;height:20px;color:var(--accent);margin-top:1px}
+  .plan.featured li svg{color:#E9B949}
+  .plan .btn{margin-top:auto;width:100%}
+  .plan.featured .btn-ghost{border-color:rgba(255,255,255,.3);color:#fff}
+  .plan.featured .btn-ghost:hover{background:#fff;color:var(--espresso);border-color:#fff}
+  .plans-note{text-align:center;margin-top:26px;font-size:14.5px;color:var(--muted)}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+  .about-photo{aspect-ratio:1/1.15;border-radius:var(--r-xl);background:linear-gradient(160deg,#E7D9C2,#D6BF9C);position:relative;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.5)}
+  .about-photo .monogram{font-size:120px}
+  .about-photo .badge{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);border-radius:16px;padding:16px 18px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow-sm)}
+  .about-photo .badge svg{width:32px;height:32px;color:var(--accent);flex:none}
+  .about-photo .badge b{display:block;font-size:15px}
+  .about-photo .badge span{font-size:13px;color:var(--ink-soft)}
+  .about h2{font-size:clamp(30px,4vw,44px)}
+  .about .body{margin-top:20px;font-size:17.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:15px}
+  .about .body b{color:var(--ink);font-weight:600}
+  .creds{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .creds .cred{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;background:var(--surface);border:1px solid var(--line);padding:10px 15px;border-radius:999px;box-shadow:var(--shadow-sm)}
+  .creds .cred svg{width:17px;height:17px;color:var(--sage)}
+  .sign{font-family:var(--font-hand);font-size:38px;color:var(--accent);margin-top:26px;line-height:1}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi{background:var(--sage-tint)}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 28px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .quote .stars{display:flex;gap:3px;color:#E0A92E;margin-bottom:16px}
+  .quote .stars svg{width:18px;height:18px}
+  .quote p{font-size:16.5px;line-height:1.6;color:var(--ink)}
+  .quote .who{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .quote .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(140deg,var(--accent),#7a4d06);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-weight:600;font-size:18px;flex:none}
+  .quote .who b{display:block;font-size:15px}
+  .quote .who span{font-size:13px;color:var(--muted)}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .faq{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;transition:box-shadow .25s,border-color .25s}
+  .faq[open]{box-shadow:var(--shadow-sm);border-color:var(--line-strong)}
+  .faq summary{list-style:none;cursor:pointer;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:600;font-size:17.5px;font-family:var(--font-display)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .pl{flex:none;width:26px;height:26px;position:relative;transition:transform .3s var(--ease)}
+  .faq summary .pl::before,.faq summary .pl::after{content:"";position:absolute;background:var(--accent);border-radius:2px;top:50%;left:50%;transform:translate(-50%,-50%)}
+  .faq summary .pl::before{width:15px;height:2px}
+  .faq summary .pl::after{width:2px;height:15px;transition:transform .3s var(--ease)}
+  .faq[open] summary .pl::after{transform:translate(-50%,-50%) scaleY(0)}
+  .faq .ans{padding:0 24px 24px;color:var(--ink-soft);font-size:16px;line-height:1.6}
+
+  /* ---------- CTA / FORM ---------- */
+  .cta{padding:96px 0}
+  .cta-card{position:relative;background:var(--espresso);border-radius:var(--r-xl);padding:56px;overflow:hidden;box-shadow:var(--shadow-lg)}
+  .cta-card .glow2{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(196,144,31,.4),transparent 65%);top:-200px;right:-120px}
+  .cta-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .cta-inner h2{color:#fff;font-size:clamp(28px,3.6vw,40px)}
+  .cta-inner .lede{color:#C9BCAC;margin-top:16px;font-size:18px}
+  .cta-perks{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+  .cta-perks .p{display:flex;gap:11px;align-items:center;color:#EADFCF;font-size:15.5px}
+  .cta-perks svg{width:20px;height:20px;color:#E9B949;flex:none}
+  form{background:var(--surface);border-radius:var(--r-lg);padding:30px;box-shadow:var(--shadow-md)}
+  form h3{font-size:22px;margin-bottom:6px}
+  form .sub{font-size:14.5px;color:var(--muted);margin-bottom:22px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+  .field input,.field select{width:100%;padding:14px 16px;border:1.5px solid var(--line-strong);border-radius:12px;font-family:var(--font-body);font-size:16px;color:var(--ink);background:var(--surface);transition:border-color .2s,box-shadow .2s}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(161,98,7,.12)}
+  form .btn{width:100%;margin-top:6px}
+  form .fineprint{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:center;line-height:1.5}
+  .form-success{display:none;text-align:center;padding:28px 10px}
+  .form-success.show{display:block;animation:pop .5s var(--ease)}
+  @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+  .form-success .ok{width:64px;height:64px;border-radius:50%;background:var(--sage-tint);color:var(--sage);display:grid;place-items:center;margin:0 auto 18px}
+  .form-success .ok svg{width:32px;height:32px}
+  .form-success h3{margin-bottom:8px}
+  .form-success p{color:var(--ink-soft);font-size:15.5px}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--bg);border-top:1px solid var(--line);padding:54px 0 34px}
+  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+  .foot-brand{max-width:340px}
+  .foot-brand .brand{margin-bottom:14px}
+  .foot-brand p{font-size:14.5px;color:var(--ink-soft)}
+  .foot-col h4{font-family:var(--font-body);font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px;font-weight:600}
+  .foot-col a{display:block;font-size:15px;color:var(--ink-soft);margin-bottom:10px;transition:color .2s}
+  .foot-col a:hover{color:var(--accent)}
+  .foot-bottom{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+  .foot-bottom a{color:var(--accent);font-weight:600}
+
+  /* ---------- REVEAL ---------- */
+  .reveal-ready [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  [data-reveal].in{opacity:1;transform:none}
+  [data-reveal].d1{transition-delay:.08s}[data-reveal].d2{transition-delay:.16s}
+  [data-reveal].d3{transition-delay:.24s}[data-reveal].d4{transition-delay:.32s}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:48px}
+    .portrait{max-width:420px;margin:0 auto}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .about-photo{max-width:380px;margin:0 auto}
+    .cta-inner{grid-template-columns:1fr;gap:32px}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .plans{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+    .plan.featured{order:-1}
+    .testi-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+    .pain-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    body{font-size:16px}
+    .nav-links{display:none}
+    .nav-cta .btn-ghost{display:none}
+    .burger{display:flex}
+    .sect{padding:64px 0}
+    .cta-card{padding:32px 22px}
+    .steps{grid-template-columns:1fr}
+    .hero-trust .stat + .stat{padding-left:22px}
+    .mobile-menu.open{display:flex}
+  }
+  .mobile-menu{display:none;flex-direction:column;gap:4px;padding:12px 24px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
+  .mobile-menu a{padding:13px 8px;font-size:17px;font-weight:500;border-bottom:1px solid var(--line)}
+  .mobile-menu a:last-child{border-bottom:none}
+  .mobile-menu .btn{margin-top:12px}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto!important}
+    [data-reveal]{opacity:1;transform:none;transition:none}
+    .blob{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Анна Северина, профориентолог">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 13 13 7.8 16.2 11 11" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span>Анна Северина<small>Профориентолог · психолог</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="#pain">Знакомо?</a>
+      <a href="#approach">Как проходит</a>
+      <a href="#programs">Программы</a>
+      <a href="#about">Обо мне</a>
+      <a href="#testi">Отзывы</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#faq" class="btn btn-ghost">Вопросы</a>
+      <a href="#cta" class="btn btn-primary">Записаться</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#pain">Знакомо?</a>
+    <a href="#approach">Как проходит</a>
+    <a href="#programs">Программы</a>
+    <a href="#about">Обо мне</a>
+    <a href="#testi">Отзывы</a>
+    <a href="#faq">Вопросы</a>
+    <a href="#cta" class="btn btn-primary">Записаться на консультацию</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="blob blob-a" aria-hidden="true"></span>
+  <span class="blob blob-b" aria-hidden="true"></span>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow" data-reveal>Профориентация для подростков 13–17 лет</span>
+      <h1 data-reveal>Помогаю подростку найти профессию, которая <em>действительно его</em></h1>
+      <p class="lede" data-reveal>Не модные списки и не «куда баллов хватит», а работа психолога: разбираем сильные стороны, интересы и мотивацию — и составляем ясный план поступления.</p>
+      <div class="hero-cta" data-reveal>
+        <a href="#cta" class="btn btn-primary btn-lg">Записаться на консультацию</a>
+        <a href="#approach" class="btn btn-ghost btn-lg">
+          Как это работает
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust" data-reveal>
+        <div class="stat"><b data-count="12">0</b><span>лет практики</span></div>
+        <div class="stat"><b data-count="2000" data-suffix="+">0</b><span>подростков</span></div>
+        <div class="stat"><b data-count="94" data-suffix="%">0</b><span>довольны выбором</span></div>
+      </div>
+    </div>
+
+    <div class="portrait" data-reveal>
+      <div class="portrait-card">
+        <span class="glow" aria-hidden="true"></span>
+        <span class="monogram" aria-hidden="true">АС</span>
+        <svg class="compass" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <circle cx="100" cy="100" r="88" stroke="rgba(36,30,25,.16)" stroke-width="1.5"/>
+          <circle cx="100" cy="100" r="66" stroke="rgba(36,30,25,.1)" stroke-width="1" stroke-dasharray="3 5"/>
+          <g stroke="rgba(36,30,25,.22)" stroke-width="1.5">
+            <line x1="100" y1="16" x2="100" y2="30"/><line x1="100" y1="170" x2="100" y2="184"/>
+            <line x1="16" y1="100" x2="30" y2="100"/><line x1="170" y1="100" x2="184" y2="100"/>
+          </g>
+          <polygon points="100,44 112,100 100,88 88,100" fill="#A16207"/>
+          <polygon points="100,156 88,100 100,112 112,100" fill="rgba(36,30,25,.35)"/>
+          <circle cx="100" cy="100" r="7" fill="#fff" stroke="#A16207" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="chip chip-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.4L20 9l-4.5 3.8L17 19l-5-3-5 3 1.5-6.2L4 9l5.8-.6z"/></svg>
+        Индивидуально
+      </div>
+      <div class="chip chip-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        Понятный план
+      </div>
+      <div class="chip chip-3">
+        <span class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg>
+        </span>
+        5,0 · отзывы родителей
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN -->
+<section class="sect pain" id="pain">
+  <div class="wrap">
+    <div class="sect-head">
+      <span class="eyebrow" data-reveal>Знакомая ситуация?</span>
+      <h2 data-reveal>Выбор профессии превратился в стресс — для ребёнка и для вас</h2>
+      <p data-reveal>Если хотя бы одно из этого про вашего подростка — вы не одни. С этого начинают почти все, кто ко мне приходит.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card" data-reveal>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.5 1.5c0 1.7-2.5 2-2.5 3.5"/><line x1="12" y1="17.5" x2="12" y2="17.5"/></svg></span>
+        <div><h3>«Не знаю, кем хочу быть»</h3><p>А до подачи документов остаётся всё меньше времени, и тревога только растёт.</p></div>
+      </div>
+      <div class="pain-card" data-reveal>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 7l3-3M4 7l3 3M20 17H9M20 17l-3-3M20 17l-3 3"/></svg></span>
+        <div><h3>Мечется каждую неделю</h3><p>То программист, то дизайнер, то юрист. За громкими названиями не видно сути.</p></div>
+      </div>
+      <div class="pain-card" data-reveal>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20h5v-2a4 4 0 0 0-3-3.87M9 20H2v-2a4 4 0 0 1 3-3.87M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg></span>
+        <div><h3>Выбирает «за компанию»</h3><p>Идёт туда, куда друг, или «куда баллов хватит» — а не туда, где раскроется.</p></div>
+      </div>
+      <div class="pain-card" data-reveal>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+        <div><h3>Вы боитесь надавить</h3><p>Видите потенциал, но не хотите решать за него — и в итоге теряется драгоценное время.</p></div>
+      </div>
+    </div>
+    <p class="pain-note" data-reveal>Цена ошибки — <b>годы и деньги</b> на нелюбимую специальность. Это можно предотвратить.</p>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="sect" id="approach">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>Как проходит работа</span>
+      <h2 data-reveal>Четыре шага от растерянности к ясному решению</h2>
+      <p data-reveal>Не тест ради теста, а живой процесс, в котором подросток сам приходит к выбору — и понимает, почему он верный.</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-reveal>
+        <span class="num">01</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>Диагностика</h3>
+        <p>Профтест и опросники: интересы, склонности, тип мышления. Отправная точка, а не приговор.</p>
+      </div>
+      <div class="step" data-reveal>
+        <span class="num">02</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <h3>Глубинная беседа</h3>
+        <p>Без давления и на языке подростка. Вскрываем настоящую мотивацию и страхи за выбором.</p>
+      </div>
+      <div class="step" data-reveal>
+        <span class="num">03</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></span>
+        <h3>Карта профессий</h3>
+        <p>3–5 подходящих направлений — с честными плюсами и минусами, а не абстрактный список.</p>
+      </div>
+      <div class="step" data-reveal>
+        <span class="num">04</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+        <h3>План поступления</h3>
+        <p>Вузы и колледжи, нужные предметы ЕГЭ, запасные варианты и сроки — по шагам.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="sect programs" id="programs">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>Программы</span>
+      <h2 data-reveal>Выберите формат под вашу задачу</h2>
+      <p data-reveal>От первого разговора до полного сопровождения к поступлению. Всё онлайн — из любого города.</p>
+    </div>
+    <div class="plans">
+      <div class="plan" data-reveal>
+        <h3>Консультация-знакомство</h3>
+        <p class="desc">Разобраться в запросе и наметить первый вектор.</p>
+        <div class="price">3 500 ₽ <span>/ 60 минут</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Онлайн-встреча с подростком</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Экспресс-диагностика интересов</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Понятные первые рекомендации</li>
+        </ul>
+        <a href="#cta" class="btn btn-ghost">Записаться</a>
+      </div>
+
+      <div class="plan featured" data-reveal>
+        <span class="tag">Хит</span>
+        <h3>Полная профориентация</h3>
+        <p class="desc">Глубокая работа с результатом «на руки».</p>
+        <div class="price">12 000 ₽ <span>/ программа</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Развёрнутая диагностика + 2 встречи</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Письменный разбор сильных сторон</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Карта из 3–5 направлений</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Индивидуальный план поступления</li>
+        </ul>
+        <a href="#cta" class="btn btn-primary">Выбрать программу</a>
+      </div>
+
+      <div class="plan" data-reveal>
+        <h3>Сопровождение</h3>
+        <p class="desc">Рядом до самой подачи документов.</p>
+        <div class="price">30 000 ₽ <span>/ до поступления</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Всё из «Полной профориентации»</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Подбор вузов и стратегия по баллам</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Поддержка и ответы на вопросы в чате</li>
+        </ul>
+        <a href="#cta" class="btn btn-ghost">Обсудить</a>
+      </div>
+    </div>
+    <p class="plans-note" data-reveal>Не уверены, что подойдёт? Начните с консультации-знакомства — её стоимость учтём при переходе на программу.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sect" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo" data-reveal>
+      <span class="monogram" aria-hidden="true">АС</span>
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5"/></svg>
+        <div><b>Психолог · профориентолог</b><span>профильное образование + переподготовка</span></div>
+      </div>
+    </div>
+    <div class="about">
+      <span class="eyebrow" data-reveal>Обо мне</span>
+      <h2 data-reveal>Меня зовут Анна. 12 лет я помогаю подросткам понять себя</h2>
+      <div class="body" data-reveal>
+        <p>Я психолог и профориентолог. За эти годы через мои консультации прошли <b>больше двух тысяч</b> школьников — и я видела, как меняется взгляд подростка, когда он наконец понимает, куда хочет и почему.</p>
+        <p>Я не раздаю готовых ответов и не решаю за ребёнка. Моя работа — <b>помочь ему услышать себя</b>: разобраться в сильных сторонах, снять тревогу выбора и превратить хаос в спокойный, обоснованный план.</p>
+      </div>
+      <div class="creds" data-reveal>
+        <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>Высшее психологическое</span>
+        <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Переподготовка по профориентации</span>
+        <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12 лет практики</span>
+      </div>
+      <div class="sign" data-reveal>Анна Северина</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sect testi" id="testi">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>Отзывы родителей</span>
+      <h2 data-reveal>Что говорят после работы</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="quote" data-reveal>
+        <span class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg>
+        </span>
+        <p>«Сын полгода не мог определиться и злился на любые разговоры о вузе. После работы с Анной он сам пришёл и сказал, куда хочет. Впервые — спокойно и уверенно».</p>
+        <div class="who"><span class="av">Е</span><div><b>Елена</b><span>мама Артёма, 16 лет</span></div></div>
+      </div>
+      <div class="quote" data-reveal>
+        <span class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg>
+        </span>
+        <p>«Ценно, что Анна работает именно с подростком, а не читает лекцию родителям. Дочь ей доверилась. Получили не только направление, но и понятный план по ЕГЭ».</p>
+        <div class="who"><span class="av">М</span><div><b>Марина</b><span>мама Софии, 15 лет</span></div></div>
+      </div>
+      <div class="quote" data-reveal>
+        <span class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 7L12 17.8 5.8 21l1.2-7-5-4.8 7.1-.9z"/></svg>
+        </span>
+        <p>«Думали, это просто модный тест. Оказалось — глубокая работа. Сын перестал метаться, выбрал инженерное направление и, главное, загорелся. Спасибо!»</p>
+        <div class="who"><span class="av">Д</span><div><b>Дмитрий</b><span>папа Кирилла, 17 лет</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sect" id="faq">
+  <div class="wrap">
+    <div class="sect-head center">
+      <span class="eyebrow" data-reveal>Частые вопросы</span>
+      <h2 data-reveal>Отвечаю честно</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq" data-reveal>
+        <summary>С какого возраста имеет смысл приходить?<span class="pl" aria-hidden="true"></span></summary>
+        <div class="ans">Оптимально — 8–11 класс (13–17 лет). В 8–9 классе помогаем с выбором между колледжем и продолжением в школе, в 10–11 — с направлением и стратегией поступления в вуз.</div>
+      </details>
+      <details class="faq" data-reveal>
+        <summary>Работа онлайн или очно?<span class="pl" aria-hidden="true"></span></summary>
+        <div class="ans">Полностью онлайн, в удобном видеоформате. Работаю с подростками из любого города России — качество от этого не страдает, а расписание подобрать проще.</div>
+      </details>
+      <details class="faq" data-reveal>
+        <summary>Подросток не хочет ни с кем это обсуждать. Будете «заставлять»?<span class="pl" aria-hidden="true"></span></summary>
+        <div class="ans">Нет. Я работаю через интерес и доверие, а не давление. Часто именно то, что говорит не родитель, а нейтральный специалист, помогает подростку раскрыться и включиться.</div>
+      </details>
+      <details class="faq" data-reveal>
+        <summary>Вы гарантируете, что ребёнок точно выберет профессию?<span class="pl" aria-hidden="true"></span></summary>
+        <div class="ans">Честно: я гарантирую глубокий, профессиональный процесс и понятный результат — карту направлений и план. Выбор всегда за подростком, но после работы он делает его осознанно, а не наугад.</div>
+      </details>
+      <details class="faq" data-reveal>
+        <summary>Что нужно для начала?<span class="pl" aria-hidden="true"></span></summary>
+        <div class="ans">Просто оставьте заявку ниже. Я свяжусь, задам пару уточняющих вопросов и предложу удобное время. Первый шаг ни к чему не обязывает.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="wrap">
+    <div class="cta-card">
+      <span class="glow2" aria-hidden="true"></span>
+      <div class="cta-inner">
+        <div>
+          <h2 data-reveal>Помогите подростку сделать выбор, о котором он не пожалеет</h2>
+          <p class="lede" data-reveal>Оставьте заявку — и мы вместе превратим тревогу и метания в спокойное, обоснованное решение.</p>
+          <div class="cta-perks" data-reveal>
+            <div class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Ответ в течение дня</div>
+            <div class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Первый разговор — без обязательств</div>
+            <div class="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Удобное время под школьный график</div>
+          </div>
+        </div>
+        <form id="leadForm" novalidate>
+          <div class="form-body" id="formBody">
+            <h3>Записаться на консультацию</h3>
+            <p class="sub">Заполните — и я свяжусь с вами лично.</p>
+            <div class="field">
+              <label for="name">Ваше имя</label>
+              <input id="name" name="name" type="text" placeholder="Как к вам обращаться" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="phone">Телефон или Telegram</label>
+              <input id="phone" name="phone" type="text" placeholder="+7 900 000-00-00 / @username" required autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="grade">Класс ребёнка</label>
+              <select id="grade" name="grade">
+                <option value="">Выберите класс</option>
+                <option>8 класс</option><option>9 класс</option>
+                <option>10 класс</option><option>11 класс</option>
+                <option>Другое</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Отправить заявку</button>
+            <p class="fineprint">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Мы не передаём их третьим лицам.</p>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h3>Заявка отправлена!</h3>
+            <p>Спасибо за доверие. Я свяжусь с вами в течение дня и предложу удобное время.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 13 13 7.8 16.2 11 11" fill="currentColor" stroke="none"/></svg></span>
+          <span>Анна Северина<small>Профориентолог · психолог</small></span>
+        </a>
+        <p>Помогаю подросткам 13–17 лет выбрать профессию осознанно — на основе психологии, а не модных списков.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Разделы</h4>
+        <a href="#approach">Как проходит работа</a>
+        <a href="#programs">Программы и цены</a>
+        <a href="#about">Обо мне</a>
+        <a href="#faq">Вопросы</a>
+      </div>
+      <div class="foot-col">
+        <h4>Контакты</h4>
+        <a href="#cta">Записаться на консультацию</a>
+        <a href="#">Telegram</a>
+        <a href="#">WhatsApp</a>
+        <a href="#">example@mail.ru</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Анна Северина. Профориентация для подростков.</span>
+      <span>Дизайн и разработка — <a href="#">WEB-Control</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce){ document.documentElement.classList.add("reveal-ready"); }
+
+  // Sticky header state
+  var header = document.querySelector("header");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 20); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  // Mobile menu
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("mobileMenu");
+  burger.addEventListener("click", function(){
+    var open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true":"false");
+  });
+  menu.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); });
+  });
+
+  // Reveal on scroll
+  var items = document.querySelectorAll("[data-reveal]");
+  // Stagger elements within the same group by their DOM order
+  items.forEach(function(el){
+    var p = el.parentNode; if(!p) return;
+    var sibs = Array.prototype.filter.call(p.children, function(c){ return c.hasAttribute && c.hasAttribute("data-reveal"); });
+    var idx = sibs.indexOf(el);
+    if(idx > 0) el.style.transitionDelay = (Math.min(idx,6)*0.07).toFixed(2) + "s";
+  });
+  if(reduce || !("IntersectionObserver" in window)){
+    items.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:"0px 0px -8% 0px"});
+    items.forEach(function(el){ io.observe(el); });
+  }
+  // Safety net: never leave above-the-fold content hidden (inactive tab / throttled IO)
+  window.addEventListener("load", function(){
+    setTimeout(function(){
+      var vh = window.innerHeight || 800;
+      document.querySelectorAll("[data-reveal]:not(.in)").forEach(function(el){
+        if(el.getBoundingClientRect().top < vh * 1.15) el.classList.add("in");
+      });
+    }, 350);
+  });
+
+  // Count-up stats
+  var counters = document.querySelectorAll("[data-count]");
+  function animateCount(el){
+    var target = parseInt(el.getAttribute("data-count"),10);
+    var suffix = el.getAttribute("data-suffix") || "";
+    if(reduce){ el.textContent = target + suffix; return; }
+    var start = null, dur = 1400;
+    function tick(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts-start)/dur, 1);
+      var eased = 1 - Math.pow(1-p, 3);
+      el.textContent = Math.round(target*eased) + suffix;
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if("IntersectionObserver" in window){
+    var co = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ animateCount(e.target); co.unobserve(e.target); } });
+    }, {threshold:.6});
+    counters.forEach(function(el){ co.observe(el); });
+  } else {
+    counters.forEach(animateCount);
+  }
+
+  // FAQ: single-open accordion (optional nicety)
+  var faqs = document.querySelectorAll(".faq");
+  faqs.forEach(function(f){
+    f.addEventListener("toggle", function(){
+      if(f.open){ faqs.forEach(function(o){ if(o!==f) o.open=false; }); }
+    });
+  });
+
+  // Lead form (demo)
+  var form = document.getElementById("leadForm");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = form.name.value.trim(), phone = form.phone.value.trim();
+    if(!name || !phone){
+      if(!name){ form.name.focus(); } else { form.phone.focus(); }
+      form.querySelectorAll("input[required]").forEach(function(i){
+        i.style.borderColor = i.value.trim() ? "" : "#DC2626";
+      });
+      return;
+    }
+    document.getElementById("formBody").style.display = "none";
+    document.getElementById("formSuccess").classList.add("show");
+  });
+  form.querySelectorAll("input").forEach(function(i){
+    i.addEventListener("input", function(){ i.style.borderColor = ""; });
+  });
+})();
+</script>
+</body>
+</html>
