@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MASLOV — автосервис в Нижнекамске · ремонт в день обращения · онлайн-запись</title>
+<meta name="description" content="Автосервис MASLOV в Нижнекамске: замена масла и ТО, ремонт двигателя, ходовой, АКПП и МКПП, диагностика. Освободим вас от ожидания — ремонт в день обращения. Рейтинг 4.9★. Онлайн-запись.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070706; --bg2:#0e0d0b; --card:#141210; --line:#2a2418;
+  --ink:#f6f1e6; --muted:#9c9588; --gold:#e8c061; --gold2:#f7e6ad; --goldDeep:#b8860b;
+  --radius:14px; --max:1180px;
+  --goldgrad:linear-gradient(135deg,#b8860b,#f7e6ad 45%,#d9a939 70%,#f7e6ad);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.display{font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.5px;line-height:1.08;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.gold{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;border:none;transition:.25s;font-family:'Inter'}
+.btn-primary{background:var(--goldgrad);color:#1a1404;box-shadow:0 8px 28px rgba(216,170,70,.28);font-weight:700}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(216,170,70,.42)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+
+/* ===== INTRO ===== */
+#intro{position:fixed;inset:0;z-index:1000;background:radial-gradient(circle at 50% 45%,#15120c,#050504 70%);
+  display:flex;align-items:center;justify-content:center;transition:opacity .9s ease,visibility .9s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.logoStage{position:relative;width:min(94vw,1200px);aspect-ratio:1590/400;animation:logoIn 1s cubic-bezier(.2,.7,.2,1) both}
+.logoStage img{width:100%;height:100%;display:block;object-fit:contain}
+@keyframes logoIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+/* фары — моргание светом */
+.fx-head{position:absolute;border-radius:50%;mix-blend-mode:screen;opacity:0;filter:blur(3px);pointer-events:none;
+  background:radial-gradient(circle,rgba(255,244,214,.98),rgba(255,214,130,.45) 42%,transparent 70%)}
+.fx-h1{left:33%;top:40%;width:12%;height:30%}
+.fx-h2{left:13%;top:46%;width:9%;height:20%;opacity:0}
+.play .fx-h1{animation:blink 1.9s ease .9s 1 both}
+@keyframes blink{0%{opacity:0}9%{opacity:1}20%{opacity:0}36%{opacity:1}48%{opacity:0}100%{opacity:0}}
+/* капля масла — разовый блеск */
+/* сияние звезды из точки (на капле масла) */
+.fx-drop{position:absolute;left:78%;top:55%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,255,255,.98),rgba(255,238,196,.5) 26%,transparent 56%)}
+.fx-drop::before,.fx-drop::after{content:"";position:absolute;left:50%;top:50%}
+.fx-drop::before{width:320%;height:6%;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 50%,transparent)}
+.fx-drop::after{width:6%;height:320%;transform:translate(-50%,-50%);background:linear-gradient(0deg,transparent,rgba(255,255,255,.95) 50%,transparent)}
+.play .fx-drop{animation:sparkle 1.2s ease 1.7s 1 both}
+@keyframes sparkle{0%{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-25deg)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(8deg)}55%{opacity:.75;transform:translate(-50%,-50%) scale(.9) rotate(18deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5) rotate(40deg)}}
+
+/* ===== NAV ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s;opacity:0}
+body.revealed header{opacity:1}
+header.scrolled{background:rgba(7,7,6,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.nav .brand{height:34px}
+.nav .brand img{height:100%;display:block}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--muted);font-size:15px;font-weight:500}
+.nav-links a:hover{color:var(--gold2)}
+.nav-cta{display:flex;gap:14px;align-items:center}
+.phone{font-family:'Oswald';font-size:19px;white-space:nowrap;color:var(--gold2)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.burger span{width:26px;height:2px;background:var(--ink)}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(232,192,97,.12),transparent 55%)}
+.hero .grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.1;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%)}
+.hero .inner{position:relative;z-index:2;opacity:0;transform:translateY(18px);transition:.9s ease}
+body.revealed .hero .inner{opacity:1;transform:none}
+.heroLogoBand{position:relative;width:100%;aspect-ratio:1590/400;max-height:46vh;margin:0 auto 6px;opacity:0;transform:translateY(10px);transition:.9s ease}
+body.revealed .heroLogoBand{opacity:1;transform:none}
+.heroLogoBand img{width:100%;height:100%;object-fit:contain;display:block}
+.badge{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:30px;font-size:14px;color:var(--muted);margin-bottom:18px}
+.badge b{color:var(--gold2)}
+.hero h1{font-size:clamp(26px,3.6vw,42px);margin-bottom:16px}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:560px;margin:0 auto 28px}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:40px}
+.hero-stats .s b{font-family:'Oswald';font-size:30px;display:block}
+.hero-stats .s span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+section{padding:86px 0;position:relative}
+.eyebrow{font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.sec-head{max-width:660px;margin:0 auto 46px;text-align:center}
+.sec-head h2{font-size:clamp(30px,4vw,46px);margin-bottom:14px}
+.sec-head p{color:var(--muted);font-size:17px}
+
+/* booking */
+.booking{max-width:620px;margin:0 auto;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.booking h3{font-size:24px;margin-bottom:6px}
+.booking>p{color:var(--muted);font-size:14px;margin-bottom:20px}
+.frow{display:flex;gap:12px}
+.field{margin-bottom:14px;flex:1}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.field input,.field select{width:100%;padding:13px 14px;background:#0a0907;border:1px solid var(--line);border-radius:9px;color:var(--ink);font-size:15px;font-family:'Inter'}
+.field input:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,192,97,.15)}
+.booking .btn-primary{width:100%;justify-content:center;margin-top:6px}
+.form-ok{display:none;text-align:center;padding:24px 10px}
+.form-ok .ic{width:64px;height:64px;border-radius:50%;background:rgba(232,192,97,.14);color:var(--gold2);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.3s}
+.svc:hover{transform:translateY(-6px);border-color:rgba(232,192,97,.5)}
+.svc .ic{width:52px;height:52px;border-radius:12px;background:rgba(232,192,97,.1);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:24px}
+.svc h3{font-size:20px;margin-bottom:9px}
+.svc p{color:var(--muted);font-size:14.5px;margin-bottom:12px}
+.svc .price{font-family:'Oswald';color:var(--gold2);font-size:17px}
+
+.promise{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pr{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.pr .n{font-family:'Oswald';font-size:34px;margin-bottom:6px}
+.pr h3{font-size:18px;margin-bottom:8px}
+.pr p{color:var(--muted);font-size:14px}
+
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.rev .stars{color:var(--gold2);font-size:18px;margin-bottom:12px}
+.rev p{font-size:15px;margin-bottom:18px}
+.rev .who{display:flex;align-items:center;gap:12px}
+.rev .av{width:42px;height:42px;border-radius:50%;background:var(--goldgrad);display:flex;align-items:center;justify-content:center;font-family:'Oswald';color:#1a1404;font-size:18px}
+.rev .who b{display:block;font-size:15px}.rev .who span{font-size:13px;color:var(--muted)}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.branch{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.branch b{font-family:'Oswald';font-size:18px}.branch span{color:var(--muted);font-size:14px;display:block;margin-top:3px}
+.map{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);min-height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.map .pin{font-size:40px}
+
+.band{background:linear-gradient(135deg,#1a1509,#0c0a06);border:1px solid var(--line);border-radius:22px;padding:50px;text-align:center;margin:0 22px;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(232,192,97,.16),transparent 60%)}
+.band h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px;position:relative;z-index:2}
+.band p{font-size:18px;color:var(--muted);margin-bottom:26px;position:relative;z-index:2}
+.band .btn{position:relative;z-index:2}
+
+footer{padding:46px 0 28px;border-top:1px solid var(--line);margin-top:86px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;align-items:center}
+.foot img{height:40px}
+.foot .muted{color:var(--muted);font-size:14px}
+
+.reveal{opacity:0;transform:translateY(28px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:920px){
+  .cards,.revs,.contact{grid-template-columns:1fr}
+  .promise{grid-template-columns:repeat(2,1fr)}
+  .nav-links,.phone{display:none}.burger{display:flex}
+  .frow{flex-direction:column;gap:0}
+}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  @page{margin:8mm}
+  header{position:static;opacity:1!important}
+  .hero{min-height:auto;padding:24px 0}
+  .heroLogoBand,.hero .inner,.reveal{opacity:1!important;transform:none!important}
+  .fx-head,.fx-drop{display:none!important}
+  .svc,.rev,.pr,.booking,.branch,.band,.sec-head{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand"><img src="logo.png" alt="MASLOV"></a>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#why">Почему мы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="phone">+7 (___) ___-__-__</span>
+      <a href="#booking" class="btn btn-primary">Записаться</a>
+      <div class="burger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid"></div>
+  <div class="heroLogoBand" id="heroLogo">
+    <img src="logo.png" alt="MASLOV автосервис Нижнекамск">
+    <div class="fx-head fx-h1"></div>
+    <div class="fx-drop"></div>
+  </div>
+  <div class="inner wrap">
+    <div class="badge"><span style="color:var(--gold2)">★</span> <b>4.9</b> · по отзывам клиентов · Нижнекамск</div>
+    <h1>Освободим вас от ожидания —<br><span class="gold">ремонт в день обращения</span></h1>
+    <p class="lead">Замена масла и ТО, ремонт двигателя, ходовой, АКПП и МКПП, компьютерная диагностика. Честные цены, гарантия, удобная онлайн-запись.</p>
+    <div class="hero-cta">
+      <a href="#booking" class="btn btn-primary">Записаться онлайн</a>
+      <a href="#services" class="btn btn-ghost">Услуги и цены</a>
+    </div>
+    <div class="hero-stats">
+      <div class="s"><b class="gold">4.9★</b><span>рейтинг сервиса</span></div>
+      <div class="s"><b class="gold">В день</b><span>обращения</span></div>
+      <div class="s"><b class="gold">Гарантия</b><span>на работы</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow gold">Запись онлайн</div>
+      <h2>Запишитесь за 30 секунд</h2>
+      <p>Перезвоним, согласуем время и предварительную смету.</p>
+    </div>
+    <div class="booking reveal">
+      <form id="bookForm">
+        <div class="frow">
+          <div class="field"><label>Ваше имя</label><input required name="name" placeholder="Например, Айдар"></div>
+          <div class="field"><label>Телефон</label><input required name="phone" type="tel" placeholder="+7 (___) ___-__-__"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label>Услуга</label>
+            <select name="service">
+              <option>Замена масла / ТО</option>
+              <option>Ремонт двигателя (ДВС)</option>
+              <option>Ремонт ходовой</option>
+              <option>Ремонт АКПП / МКПП</option>
+              <option>Компьютерная диагностика</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <div class="field"><label>Удобная дата</label><input name="date" type="date"></div>
+        </div>
+        <button class="btn btn-primary" type="submit">Записаться →</button>
+      </form>
+      <div class="form-ok" id="formOk">
+        <div class="ic">✓</div>
+        <h3>Заявка принята!</h3>
+        <p>Перезвоним в ближайшее время, согласуем время и смету. Спасибо, что выбрали MASLOV.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow gold">Услуги</div>
+      <h2>Полный спектр<br>обслуживания авто</h2>
+      <p>От замены масла до капитального ремонта — в одном сервисе.</p>
+    </div>
+    <div class="cards">
+      <div class="svc reveal"><div class="ic">🛢️</div><h3>Замена масла и ТО</h3><p>Масло, фильтры, регламентное ТО. Подбор и расходники в наличии.</p><div class="price">от 1 000 ₽</div></div>
+      <div class="svc reveal"><div class="ic">⚙️</div><h3>Ремонт двигателя</h3><p>Диагностика, ремонт ДВС, замена ГРМ, устранение неисправностей.</p><div class="price">от 2 500 ₽</div></div>
+      <div class="svc reveal"><div class="ic">🔧</div><h3>Ремонт ходовой</h3><p>Подвеска, рулевое, тормоза, развал-схождение.</p><div class="price">от 800 ₽</div></div>
+      <div class="svc reveal"><div class="ic">🔩</div><h3>Ремонт АКПП и МКПП</h3><p>Обслуживание и ремонт автоматических и механических коробок.</p><div class="price">от 2 000 ₽</div></div>
+      <div class="svc reveal"><div class="ic">💻</div><h3>Компьютерная диагностика</h3><p>Точно находим причину ошибок по всем системам авто.</p><div class="price">от 700 ₽</div></div>
+      <div class="svc reveal"><div class="ic">🛠️</div><h3>Слесарный ремонт</h3><p>Широкий спектр работ по легковым авто всех марок.</p><div class="price">по смете</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow gold">Почему MASLOV</div>
+      <h2>Делаем быстро,<br>честно и с гарантией</h2>
+    </div>
+    <div class="promise">
+      <div class="pr reveal"><div class="n gold">В день</div><h3>Без ожидания</h3><p>Ремонт начинаем в день обращения — не теряете время.</p></div>
+      <div class="pr reveal"><div class="n gold">₽</div><h3>Честная смета</h3><p>Согласуем стоимость до начала работ. Без сюрпризов в чеке.</p></div>
+      <div class="pr reveal"><div class="n gold">✓</div><h3>Гарантия</h3><p>На выполненные работы и установленные запчасти.</p></div>
+      <div class="pr reveal"><div class="n gold">4.9★</div><h3>Высокий рейтинг</h3><p>Десятки благодарных отзывов от клиентов.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow gold">Отзывы</div>
+      <h2>Что говорят клиенты</h2>
+    </div>
+    <div class="revs">
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>«Приехал утром — машину приняли сразу, без ожидания. Сделали в тот же день, цена как договаривались.»</p><div class="who"><div class="av">А</div><div><b>Айдар Г.</b><span>Замена масла и ТО</span></div></div></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>«Грамотные мастера, всё объяснили по двигателю, ничего лишнего не навязали. Рекомендую.»</p><div class="who"><div class="av">Р</div><div><b>Руслан М.</b><span>Ремонт двигателя</span></div></div></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>«Делали ходовую — быстро и качественно, дали гарантию. Приятный сервис, вернусь ещё.»</p><div class="who"><div class="av">И</div><div><b>Ильнур С.</b><span>Ремонт ходовой</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="band reveal">
+  <h2>Доверьте авто профессионалам MASLOV</h2>
+  <p>Запишитесь онлайн — отремонтируем в день обращения</p>
+  <a href="#booking" class="btn btn-primary">Записаться онлайн</a>
+</div>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow gold">Контакты</div>
+      <h2>Как нас найти</h2>
+    </div>
+    <div class="contact">
+      <div class="reveal">
+        <div class="branch"><b>Автосервис MASLOV</b><span>📍 Ахтубинская улица, 4л ст3 (Автомобилист №35), Нижнекамск</span><span>☎ +7 (___) ___-__-__</span><span>🕐 Ежедневно · ремонт в день обращения</span></div>
+        <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#" class="btn btn-ghost">Telegram</a><a href="#" class="btn btn-ghost">ВКонтакте</a>
+        </div>
+      </div>
+      <div class="map"><div style="text-align:center"><div class="pin">📍</div>Карта проезда<br><small>(интеграция Яндекс.Карт)</small></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><img src="logo.png" alt="MASLOV"><div class="muted" style="margin-top:8px">Автосервис в Нижнекамске · ремонт в день обращения</div></div>
+    <div class="muted" style="font-size:13px;opacity:.6">Демо-прототип · разработка WEB-Control · © 2026</div>
+  </div>
+</footer>
+
+<script>
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>20));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// без отдельного интро: контент сразу, анимация лого играет в hero сайта
+const heroLogo=document.getElementById('heroLogo');
+addEventListener('load',()=>{
+  document.body.classList.add('revealed');
+  if(!reduce) heroLogo.classList.add('play');   // фары моргают 2x + искра на капле
+});
+
+// scroll-reveal
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// маска телефона
+const ph=document.querySelector('input[name=phone]');
+ph.addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,11);if(v[0]==='8')v='7'+v.slice(1);let r='+7 ';if(v.length>1)r+='('+v.slice(1,4);if(v.length>=5)r+=') '+v.slice(4,7);if(v.length>=8)r+='-'+v.slice(7,9);if(v.length>=10)r+='-'+v.slice(9,11);e.target.value=r});
+document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();e.target.style.display='none';document.getElementById('formOk').style.display='block';});
+const d=document.querySelector('input[name=date]');if(d){const t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());d.value=t.toISOString().slice(0,10);d.min=d.value;}
+</script>
+</body>
+</html>

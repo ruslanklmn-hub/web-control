@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>БРОНЕТЕНТ — юнит-калькулятор медиасети</title>
+<style>
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#0C0F14; --bg2:#11151C; --card:#161B24; --card2:#1A2029; --line:#232B37; --line2:#2C3746;
+    --ink:#F3F5F8; --mut:#9AA6B6; --dim:#6B7688;
+    --amber:#FFB020; --amber2:#FFC65C; --cyan:#37D6CF; --cyan2:#7BEDE7;
+    --good:#4ADE80; --bad:#F87171;
+    --font:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+    --mono:ui-monospace,'SF Mono','Cascadia Code','Consolas',monospace;
+  }
+  html,body{ background:#05070A; font-family:var(--font); color:var(--ink); }
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(1200px 600px at 88% -10%, rgba(255,176,32,.08), transparent 60%),
+      radial-gradient(1000px 600px at 4% 110%, rgba(55,214,207,.07), transparent 60%),
+      linear-gradient(160deg,var(--bg),var(--bg2));
+  }
+  a{ color:inherit; }
+
+  /* top bar */
+  .topbar{ position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between;
+    gap:20px; padding:16px 26px; background:rgba(9,12,17,.72); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line); }
+  .topbar:before{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px;
+    background-image:repeating-linear-gradient(90deg,var(--amber) 0 20px, transparent 20px 40px); opacity:.30; }
+  .brand{ display:flex; align-items:center; gap:12px; letter-spacing:.30em; font-size:14px; color:var(--mut); font-weight:700; }
+  .brand .dot{ width:10px; height:10px; border-radius:50%; background:var(--amber); box-shadow:0 0 14px var(--amber); }
+  .brand small{ letter-spacing:.14em; color:var(--dim); font-weight:600; }
+  .tag{ font-size:11.5px; letter-spacing:.22em; color:var(--dim); text-transform:uppercase; }
+  .presets{ display:flex; gap:8px; align-items:center; }
+  .presets span{ font-size:11px; letter-spacing:.16em; color:var(--dim); text-transform:uppercase; margin-right:2px; }
+  .pbtn{ font:inherit; font-size:12.5px; font-weight:600; color:var(--mut); background:var(--card);
+    border:1px solid var(--line); border-radius:999px; padding:7px 14px; cursor:pointer; transition:.15s; letter-spacing:.02em; }
+  .pbtn:hover{ color:var(--ink); border-color:var(--line2); }
+  .pbtn.on{ color:#0C0F14; background:var(--amber); border-color:var(--amber); }
+
+  .wrap{ display:grid; grid-template-columns:340px 1fr; gap:22px; padding:22px 26px 60px; max-width:1400px; margin:0 auto; align-items:start; }
+
+  /* controls panel */
+  .panel{ position:sticky; top:80px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 18px 20px; }
+  .panel h2{ font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); font-weight:700; margin:6px 2px 12px; }
+  .grp{ margin-bottom:16px; }
+  .grp-h{ font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--amber); font-weight:700; margin:0 2px 10px; display:flex; align-items:center; gap:8px; }
+  .grp-h:after{ content:""; flex:1; height:1px; background:var(--line); }
+  .ctl{ margin-bottom:13px; }
+  .ctl-h{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:5px; }
+  .ctl-h label{ font-size:13px; color:var(--mut); line-height:1.25; }
+  .valbox{ display:flex; align-items:baseline; gap:4px; flex:0 0 auto; }
+  .valbox input{ width:84px; text-align:right; font:inherit; font-family:var(--mono); font-size:14px; font-weight:600;
+    color:var(--ink); background:var(--bg2); border:1px solid var(--line); border-radius:7px; padding:4px 8px; -moz-appearance:textfield; }
+  .valbox input::-webkit-outer-spin-button, .valbox input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .valbox input:focus{ outline:none; border-color:var(--amber); }
+  .valbox .u{ font-size:11px; color:var(--dim); width:36px; }
+  input[type=range]{ -webkit-appearance:none; appearance:none; width:100%; height:4px; border-radius:4px;
+    background:linear-gradient(90deg,var(--amber) var(--fill,50%), var(--line) var(--fill,50%)); cursor:pointer; }
+  input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:16px; height:16px; border-radius:50%;
+    background:var(--ink); border:3px solid var(--amber); box-shadow:0 1px 6px rgba(0,0,0,.5); cursor:pointer; }
+  input[type=range]::-moz-range-thumb{ width:15px; height:15px; border-radius:50%; background:var(--ink); border:3px solid var(--amber); cursor:pointer; }
+
+  /* stage */
+  .stage{ display:flex; flex-direction:column; gap:18px; }
+  .kpis{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .kpi{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 17px; position:relative; overflow:hidden; }
+  .kpi .lab{ font-size:12px; color:var(--mut); letter-spacing:.02em; margin-bottom:7px; display:block; }
+  .kpi .big{ font-family:var(--mono); font-size:30px; font-weight:700; letter-spacing:-.02em; line-height:1; }
+  .kpi .sub{ font-size:12px; color:var(--dim); margin-top:7px; line-height:1.35; }
+  .kpi.hero{ border-color:rgba(255,176,32,.32); background:linear-gradient(180deg,rgba(255,176,32,.06),var(--card)); }
+  .kpi.heroc{ border-color:rgba(55,214,207,.30); background:linear-gradient(180deg,rgba(55,214,207,.055),var(--card)); }
+  .a{ color:var(--amber); } .c{ color:var(--cyan); } .g{ color:var(--good); } .r{ color:var(--bad); }
+
+  .charts{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .chart{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px 12px; }
+  .chart.wide{ grid-column:1 / -1; }
+  .chart h4{ font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:2px; letter-spacing:-.01em; }
+  .chart .hint{ font-size:11.5px; color:var(--dim); margin-bottom:6px; }
+  .chart svg{ display:block; width:100%; height:auto; }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:14px; margin-top:8px; }
+  .legend div{ display:flex; align-items:center; gap:7px; font-size:12px; color:var(--mut); }
+  .legend i{ width:11px; height:11px; border-radius:3px; display:inline-block; }
+  .split{ display:flex; height:34px; border-radius:9px; overflow:hidden; border:1px solid var(--line); margin-top:2px; }
+  .split div{ display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#0C0F14; min-width:0; overflow:hidden; white-space:nowrap; }
+
+  .assum{ font-size:12px; color:var(--dim); line-height:1.6; background:var(--card); border:1px solid var(--line);
+    border-left:2px solid var(--amber); border-radius:12px; padding:14px 16px; }
+  .assum b{ color:var(--mut); }
+  .assum .warn{ color:var(--amber2); font-weight:700; }
+  .foot{ font-size:11.5px; color:var(--dim); text-align:center; padding:2px 0 8px; letter-spacing:.02em; }
+
+  @media(max-width:1080px){
+    .wrap{ grid-template-columns:1fr; }
+    .panel{ position:static; }
+    .kpis{ grid-template-columns:repeat(2,1fr); }
+    .charts{ grid-template-columns:1fr; }
+  }
+  @media(max-width:520px){ .kpis{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="dot"></span> БРОНЕТЕНТ <small>· юнит-калькулятор</small></div>
+  <div class="presets">
+    <span>сценарий</span>
+    <button class="pbtn" data-preset="cons">Консервативный</button>
+    <button class="pbtn on" data-preset="base">База</button>
+    <button class="pbtn" data-preset="aggr">Агрессивный</button>
+  </div>
+  <div class="tag">газель · НК/НЧ · ₽</div>
+</div>
+
+<div class="wrap">
+  <!-- CONTROLS -->
+  <aside class="panel">
+    <h2>Параметры модели</h2>
+    <div id="controls"></div>
+  </aside>
+
+  <!-- STAGE -->
+  <section class="stage">
+    <div class="kpis">
+      <div class="kpi hero">
+        <span class="lab">Чистыми со слота</span>
+        <div class="big a" id="k_net">—</div>
+        <div class="sub">в занятый месяц, после эквайринга и GPS</div>
+      </div>
+      <div class="kpi">
+        <span class="lab">Окупаемость борта</span>
+        <div class="big" id="k_payback">—</div>
+        <div class="sub" id="k_payback_s">капзатрата ÷ чистыми/мес</div>
+      </div>
+      <div class="kpi">
+        <span class="lab">Точка безубытка парка</span>
+        <div class="big c" id="k_break">—</div>
+        <div class="sub" id="k_break_s">бортов, чтобы покрыть постоянные расходы</div>
+      </div>
+      <div class="kpi heroc">
+        <span class="lab">Вклад парка · целевой</span>
+        <div class="big c" id="k_contrib">—</div>
+        <div class="sub" id="k_contrib_s">после переменных · опер. прибыль</div>
+      </div>
+      <div class="kpi hero">
+        <span class="lab">LTV борта за срок тента</span>
+        <div class="big a" id="k_ltv">—</div>
+        <div class="sub" id="k_ltv_s">чистая прибыль с одного борта · ROIC</div>
+      </div>
+      <div class="kpi">
+        <span class="lab">Циклов перепродажи</span>
+        <div class="big" id="k_cycles">—</div>
+        <div class="sub" id="k_cycles_s">на борт за срок тента</div>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="chart">
+        <h4>Окупаемость одного борта</h4>
+        <div class="hint">накопленный кэш с борта, месяц за месяцем</div>
+        <div id="cPay"></div>
+      </div>
+      <div class="chart">
+        <h4>Куда уходит ставка рекламодателя</h4>
+        <div class="hint">структура одного месяца слота</div>
+        <div id="cSplit"></div>
+        <div class="legend" id="cSplitLeg"></div>
+      </div>
+      <div class="chart wide">
+        <h4>Накопленная прибыль с борта за срок тента <span class="c">— ядро модели</span></h4>
+        <div class="hint">капзатрата платится один раз; каждая ротация — дешёвая перепечать слоя, а не новый тент</div>
+        <div id="cLife"></div>
+      </div>
+      <div class="chart wide">
+        <h4>Операционная прибыль оператора по размеру парка</h4>
+        <div class="hint">вклад бортов минус постоянные расходы · при заданной загрузке</div>
+        <div id="cFleet"></div>
+      </div>
+    </div>
+
+    <p class="assum" id="assum"></p>
+    <div class="foot">БРОНЕТЕНТ · модель для валидации на первых сделках. Цифры — допущения, не факт. Честный охват — основа премиума.</div>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var nf = new Intl.NumberFormat('ru-RU');
+  function rub(v){ return nf.format(Math.round(v)) + ' ₽'; }
+  function rubK(v){ v=Math.round(v);
+    if(Math.abs(v)>=1000000) return (v/1000000).toLocaleString('ru-RU',{maximumFractionDigits:2})+' млн ₽';
+    if(Math.abs(v)>=10000) return Math.round(v/1000)+'к ₽';
+    return nf.format(v)+' ₽'; }
+  function dec(v,d){ d=d==null?1:d; return v.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+
+  var DEF = {
+    capex:{label:'Капзатрата на борт · тент + макет + монтаж', min:12000, max:30000, step:500, unit:'₽', dp:0},
+    rate:{label:'Ставка рекламодателя', min:5000, max:20000, step:500, unit:'₽/мес', dp:0},
+    acq:{label:'Эквайринг ЮKassa', min:0, max:6, step:0.1, unit:'%', dp:1},
+    gps:{label:'GPS-трекинг + поддержка / борт', min:0, max:1500, step:50, unit:'₽/мес', dp:0},
+    occ:{label:'Загрузка парка (occupancy)', min:50, max:100, step:1, unit:'%', dp:0},
+    tenure:{label:'Средний срок одного рекламодателя', min:3, max:24, step:1, unit:'мес', dp:0},
+    lifeY:{label:'Срок жизни тента', min:3, max:7, step:0.5, unit:'лет', dp:1},
+    reprint:{label:'Перепечать слоя при ротации', min:4000, max:15000, step:500, unit:'₽', dp:0},
+    fixed:{label:'Постоянные расходы оператора', min:0, max:500000, step:10000, unit:'₽/мес', dp:0},
+    target:{label:'Целевой парк', min:10, max:500, step:5, unit:'бортов', dp:0}
+  };
+  var GROUPS = [
+    {name:'Борт · разовое', items:['capex']},
+    {name:'Слот · помесячно', items:['rate','acq','gps']},
+    {name:'Ротация и срок жизни', items:['occ','tenure','lifeY','reprint']},
+    {name:'Парк и оператор', items:['fixed','target']}
+  ];
+  var PRESETS = {
+    base:{capex:20000, rate:10000, acq:3, gps:400, occ:85, tenure:8, lifeY:5, reprint:8000, fixed:120000, target:100},
+    cons:{capex:22000, rate:8000, acq:3.5, gps:500, occ:72, tenure:6, lifeY:4, reprint:12000, fixed:150000, target:100},
+    aggr:{capex:18000, rate:12000, acq:2.8, gps:300, occ:92, tenure:12, lifeY:6, reprint:6000, fixed:120000, target:150}
+  };
+  var P = Object.assign({}, PRESETS.base);
+  var els = {};
+
+  // ---- build controls ----
+  var host = document.getElementById('controls');
+  GROUPS.forEach(function(g){
+    var gd = document.createElement('div'); gd.className='grp';
+    var h = document.createElement('div'); h.className='grp-h'; h.textContent=g.name; gd.appendChild(h);
+    g.items.forEach(function(key){
+      var d = DEF[key];
+      var ctl = document.createElement('div'); ctl.className='ctl';
+      ctl.innerHTML =
+        '<div class="ctl-h"><label>'+d.label+'</label>'+
+        '<div class="valbox"><input type="number" step="'+d.step+'" min="'+d.min+'" max="'+d.max+'"><span class="u">'+d.unit+'</span></div></div>'+
+        '<input type="range" min="'+d.min+'" max="'+d.max+'" step="'+d.step+'">';
+      gd.appendChild(ctl);
+      var num = ctl.querySelector('input[type=number]');
+      var rng = ctl.querySelector('input[type=range]');
+      els[key] = {num:num, rng:rng, def:d};
+      function commit(v){
+        v = parseFloat(v); if(isNaN(v)) return;
+        v = Math.max(d.min, Math.min(d.max, v));
+        P[key] = v; syncOne(key); recompute();
+      }
+      num.addEventListener('input', function(){ commit(num.value); });
+      rng.addEventListener('input', function(){ commit(rng.value); });
+    });
+    host.appendChild(gd);
+  });
+
+  function syncOne(key){
+    var e = els[key], d = e.def, v = P[key];
+    e.num.value = d.dp ? v.toFixed(d.dp) : String(v);
+    e.rng.value = v;
+    var fill = ((v - d.min)/(d.max - d.min))*100;
+    e.rng.style.setProperty('--fill', fill.toFixed(1)+'%');
+  }
+  function syncAll(){ Object.keys(els).forEach(syncOne); }
+
+  // ---- presets ----
+  var pbtns = document.querySelectorAll('.pbtn');
+  pbtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      pbtns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      P = Object.assign({}, PRESETS[b.getAttribute('data-preset')]);
+      syncAll(); recompute();
+    });
+  });
+
+  // ---- SVG helpers ----
+  function T(x,y,txt,attr){ return '<text x="'+x+'" y="'+y+'" '+(attr||'')+'>'+txt+'</text>'; }
+
+  // ---- compute ----
+  function model(){
+    var acqRub = P.rate * P.acq/100;
+    var varCost = P.gps + acqRub;
+    var net = P.rate - varCost;
+    var payback = net>0 ? P.capex/net : Infinity;
+    var lifeMonths = P.lifeY*12;
+    var activeMonths = lifeMonths * P.occ/100;
+    var cycles = P.tenure>0 ? activeMonths/P.tenure : 0;
+    var reprints = Math.max(0, Math.round(cycles)-1);
+    var lifeRev = activeMonths*P.rate;
+    var lifeVar = activeMonths*varCost;
+    var lifeReprint = reprints*P.reprint;
+    var lifeProfit = lifeRev - lifeVar - lifeReprint - P.capex;
+    var roic = P.capex>0 ? lifeProfit/P.capex : 0;
+    var netAvg = net * P.occ/100;
+    var breakeven = netAvg>0 ? Math.ceil(P.fixed/netAvg) : Infinity;
+    var contribution = P.target*netAvg;
+    var opProfit = contribution - P.fixed;
+    var grossMRR = P.target * P.occ/100 * P.rate;
+    return {acqRub:acqRub, varCost:varCost, net:net, payback:payback, lifeMonths:lifeMonths,
+      activeMonths:activeMonths, cycles:cycles, reprints:reprints, lifeProfit:lifeProfit, roic:roic,
+      netAvg:netAvg, breakeven:breakeven, contribution:contribution, opProfit:opProfit, grossMRR:grossMRR};
+  }
+
+  function set(id,txt,cls){ var el=document.getElementById(id); el.textContent=txt; if(cls!=null) el.className='big '+cls; }
+
+  function recompute(){
+    var m = model();
+    // KPI
+    set('k_net', rub(m.net), m.net>0?'a':'r');
+    if(isFinite(m.payback)){ set('k_payback', dec(m.payback,1)+' мес', m.payback<=4?'g':(m.payback<=8?'':'r')); }
+    else { set('k_payback','—','r'); }
+    document.getElementById('k_payback_s').textContent = 'капзатрата '+rub(P.capex)+' ÷ '+rub(m.net)+'/мес';
+    set('k_break', isFinite(m.breakeven)? m.breakeven+' бортов':'—', 'c');
+    document.getElementById('k_break_s').textContent = 'покрыть '+rubK(P.fixed)+'/мес постоянных';
+    set('k_contrib', rubK(m.contribution), 'c');
+    document.getElementById('k_contrib_s').innerHTML = P.target+' бортов · опер. прибыль <b class="'+(m.opProfit>=0?'g':'r')+'">'+rubK(m.opProfit)+'/мес</b>';
+    set('k_ltv', rubK(m.lifeProfit), m.lifeProfit>0?'a':'r');
+    document.getElementById('k_ltv_s').innerHTML = 'ROIC <b class="a">×'+dec(m.roic,1)+'</b> на разовые '+rub(P.capex);
+    set('k_cycles', String(Math.round(m.cycles)), '');
+    document.getElementById('k_cycles_s').textContent = m.reprints+' доп. перепечаток · тент 1 раз';
+    // charts
+    document.getElementById('cPay').innerHTML = chartPayback(m);
+    document.getElementById('cLife').innerHTML = chartLife(m);
+    document.getElementById('cFleet').innerHTML = chartFleet(m);
+    renderSplit(m);
+    renderAssum(m);
+  }
+
+  // ---- chart: payback curve ----
+  function chartPayback(m){
+    var w=470,h=210, pl=52,pr=14,pt=14,pb=28;
+    var M = Math.max(6, Math.min(30, Math.ceil(isFinite(m.payback)?m.payback:12)+2));
+    var pts=[]; for(var i=0;i<=M;i++){ pts.push([i, -P.capex + i*m.net]); }
+    var ys=pts.map(function(p){return p[1];});
+    var ymin=Math.min.apply(null,ys.concat([0])), ymax=Math.max.apply(null,ys.concat([m.net,0]));
+    if(ymax===ymin) ymax=ymin+1;
+    function X(mo){ return pl + (w-pl-pr)*(mo/M); }
+    function Y(v){ return pt + (h-pt-pb)*(1-(v-ymin)/(ymax-ymin)); }
+    var s='<svg viewBox="0 0 '+w+' '+h+'">';
+    // grid + zero line
+    var zy=Y(0);
+    s+='<line x1="'+pl+'" y1="'+zy+'" x2="'+(w-pr)+'" y2="'+zy+'" stroke="#2C3746"/>';
+    s+='<line x1="'+pl+'" y1="'+pt+'" x2="'+pl+'" y2="'+(h-pb)+'" stroke="#232B37"/>';
+    // y labels
+    s+=T(pl-8, zy+4, '0', 'fill="#6B7688" font-size="10" text-anchor="end" font-family="'+mono()+'"');
+    s+=T(pl-8, Y(ymax)+9, rubK(ymax), 'fill="#6B7688" font-size="10" text-anchor="end" font-family="'+mono()+'"');
+    s+=T(pl-8, Y(ymin)-2, '-'+rubK(-ymin), 'fill="#6B7688" font-size="10" text-anchor="end" font-family="'+mono()+'"');
+    // area under curve (positive part)
+    var poly = pts.map(function(p){ return X(p[0])+','+Y(p[1]); }).join(' ');
+    var area = 'M'+X(0)+','+zy+' L'+pts.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' L')+' L'+X(M)+','+zy+' Z';
+    s+='<path d="'+area+'" fill="rgba(255,176,32,.10)"/>';
+    s+='<polyline points="'+poly+'" fill="none" stroke="#FFB020" stroke-width="2.5"/>';
+    // x labels
+    for(var t=0;t<=M;t+=Math.ceil(M/6)){ s+=T(X(t), h-9, t, 'fill="#6B7688" font-size="10" text-anchor="middle" font-family="'+mono()+'"'); }
+    s+=T((w+pl)/2-6, h-9, 'месяцы', 'fill="#9AA6B6" font-size="10" text-anchor="middle"');
+    // payback marker
+    if(isFinite(m.payback) && m.payback<=M){
+      var px=X(m.payback);
+      s+='<line x1="'+px+'" y1="'+pt+'" x2="'+px+'" y2="'+(h-pb)+'" stroke="#4ADE80" stroke-dasharray="3 3" stroke-width="1.2"/>';
+      s+='<circle cx="'+px+'" cy="'+zy+'" r="4" fill="#4ADE80"/>';
+      s+=T(px+6, pt+12, '≈ '+dec(m.payback,1)+' мес', 'fill="#4ADE80" font-size="11" font-weight="700"');
+    }
+    s+='</svg>';
+    return s;
+  }
+
+  // ---- chart: lifetime cumulative with rotation notches ----
+  function chartLife(m){
+    var w=940,h=250, pl=64,pr=16,pt=16,pb=30;
+    var total=Math.round(m.lifeMonths);
+    var monthlyAvg=m.net*P.occ/100;
+    var rotEveryCal = P.tenure>0 ? P.tenure*100/P.occ : 1e9;
+    var cash=-P.capex; var series=[[0,cash]]; var rots=[]; var nextRot=rotEveryCal;
+    for(var mo=1;mo<=total;mo++){
+      cash+=monthlyAvg;
+      if(mo>=nextRot && nextRot<=total){ cash-=P.reprint; rots.push([mo,cash]); nextRot+=rotEveryCal; }
+      series.push([mo,cash]);
+    }
+    var ys=series.map(function(p){return p[1];});
+    var ymin=Math.min.apply(null,ys.concat([0])), ymax=Math.max.apply(null,ys);
+    if(ymax===ymin) ymax=ymin+1;
+    function X(mo){ return pl + (w-pl-pr)*(mo/total); }
+    function Y(v){ return pt + (h-pt-pb)*(1-(v-ymin)/(ymax-ymin)); }
+    var s='<svg viewBox="0 0 '+w+' '+h+'">';
+    var zy=Y(0);
+    // horizontal gridlines
+    var steps=4;
+    for(var gi=0;gi<=steps;gi++){
+      var gv=ymin+(ymax-ymin)*gi/steps; var gy=Y(gv);
+      s+='<line x1="'+pl+'" y1="'+gy+'" x2="'+(w-pr)+'" y2="'+gy+'" stroke="#1c232e"/>';
+      s+=T(pl-8, gy+3, rubK(gv), 'fill="#6B7688" font-size="10" text-anchor="end" font-family="'+mono()+'"');
+    }
+    s+='<line x1="'+pl+'" y1="'+zy+'" x2="'+(w-pr)+'" y2="'+zy+'" stroke="#2C3746" stroke-width="1.2"/>';
+    // area + line
+    var area='M'+X(0)+','+zy+' L'+series.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' L')+' L'+X(total)+','+zy+' Z';
+    s+='<path d="'+area+'" fill="rgba(55,214,207,.09)"/>';
+    var line=series.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ');
+    s+='<polyline points="'+line+'" fill="none" stroke="#37D6CF" stroke-width="2.4"/>';
+    // rotation notches
+    rots.forEach(function(r){
+      s+='<circle cx="'+X(r[0])+'" cy="'+Y(r[1])+'" r="3.2" fill="#FFB020"/>';
+    });
+    // capex marker
+    s+='<circle cx="'+X(0)+'" cy="'+Y(-P.capex)+'" r="3.5" fill="#F87171"/>';
+    s+=T(X(0)+7, Y(-P.capex)+4, 'капзатрата −'+rubK(P.capex), 'fill="#F87171" font-size="10.5" font-weight="600"');
+    // final marker
+    var last=series[series.length-1];
+    s+='<circle cx="'+X(last[0])+'" cy="'+Y(last[1])+'" r="4" fill="#37D6CF"/>';
+    s+=T(X(last[0])-4, Y(last[1])-8, rubK(last[1]), 'fill="#7BEDE7" font-size="12" font-weight="700" text-anchor="end"');
+    // x labels (years)
+    for(var yy=0; yy<=P.lifeY+0.001; yy++){ var xm=Math.min(total,yy*12); s+=T(X(xm), h-9, yy+' г', 'fill="#6B7688" font-size="10" text-anchor="middle" font-family="'+mono()+'"'); }
+    // legend inline
+    s+='<circle cx="'+(w-pr-150)+'" cy="'+(pt+4)+'" r="3.2" fill="#FFB020"/>'+T(w-pr-140, pt+8, 'ротация (перепечать слоя)', 'fill="#9AA6B6" font-size="10.5"');
+    s+='</svg>';
+    return s;
+  }
+
+  // ---- chart: fleet operating profit ----
+  function chartFleet(m){
+    var w=940,h=230, pl=64,pr=16,pt=18,pb=34;
+    var Ns=[20,50,100,P.target].filter(function(v,i,a){return a.indexOf(v)===i;}).sort(function(a,b){return a-b;});
+    var vals=Ns.map(function(n){ return {n:n, v:n*m.netAvg - P.fixed, tgt:n===P.target}; });
+    var maxv=Math.max.apply(null, vals.map(function(o){return o.v;}).concat([P.fixed*0.2]));
+    var minv=Math.min.apply(null, vals.map(function(o){return o.v;}).concat([0]));
+    if(maxv===minv) maxv=minv+1;
+    function Y(v){ return pt + (h-pt-pb)*(1-(v-minv)/(maxv-minv)); }
+    var zy=Y(0);
+    var bw=Math.min(120, (w-pl-pr)/Ns.length*0.55);
+    var gap=(w-pl-pr)/Ns.length;
+    var s='<svg viewBox="0 0 '+w+' '+h+'">';
+    // gridlines
+    for(var gi=0;gi<=4;gi++){ var gv=minv+(maxv-minv)*gi/4; var gy=Y(gv);
+      s+='<line x1="'+pl+'" y1="'+gy+'" x2="'+(w-pr)+'" y2="'+gy+'" stroke="#1c232e"/>';
+      s+=T(pl-8, gy+3, rubK(gv), 'fill="#6B7688" font-size="10" text-anchor="end" font-family="'+mono()+'"'); }
+    s+='<line x1="'+pl+'" y1="'+zy+'" x2="'+(w-pr)+'" y2="'+zy+'" stroke="#2C3746"/>';
+    vals.forEach(function(o,i){
+      var cx=pl+gap*(i+0.5); var x=cx-bw/2;
+      var yTop=Y(Math.max(0,o.v)), yBot=Y(Math.min(0,o.v)); var bh=Math.max(1,yBot-yTop);
+      var col = o.v>=0 ? (o.tgt?'#FFC65C':'#FFB020') : '#F87171';
+      s+='<rect x="'+x+'" y="'+yTop+'" width="'+bw+'" height="'+bh+'" rx="4" fill="'+col+'" opacity="'+(o.tgt?1:0.82)+'"/>';
+      if(o.tgt){ s+='<rect x="'+(x-2)+'" y="'+(yTop-2)+'" width="'+(bw+4)+'" height="'+(bh+4)+'" rx="6" fill="none" stroke="#37D6CF" stroke-width="1.6"/>'; }
+      var lblY = o.v>=0 ? yTop-6 : yBot+14;
+      s+=T(cx, lblY, rubK(o.v), 'fill="'+(o.v>=0?'#F3F5F8':'#F87171')+'" font-size="12" font-weight="700" text-anchor="middle" font-family="'+mono()+'"');
+      s+=T(cx, h-11, o.n+(o.tgt?' ★':'')+' борт.', 'fill="'+(o.tgt?'#7BEDE7':'#9AA6B6')+'" font-size="11" text-anchor="middle"');
+    });
+    // breakeven caption
+    if(isFinite(m.breakeven)){
+      s+=T(pl, pt+2, 'безубыток ≈ '+m.breakeven+' бортов', 'fill="#4ADE80" font-size="11" font-weight="700"');
+    }
+    s+='</svg>';
+    return s;
+  }
+
+  function renderSplit(m){
+    var segs=[
+      {lab:'чистыми', v:m.net, c:'#FFB020'},
+      {lab:'эквайринг', v:m.acqRub, c:'#7BEDE7'},
+      {lab:'GPS+поддержка', v:P.gps, c:'#6B7688'}
+    ].filter(function(s){return s.v>0;});
+    var tot=P.rate||1;
+    var html='';
+    segs.forEach(function(s){
+      var pct=s.v/tot*100;
+      var txt = pct>13 ? Math.round(pct)+'%' : '';
+      html+='<div style="flex:'+s.v+' 0 0;background:'+s.c+'" title="'+s.lab+' '+rub(s.v)+'">'+txt+'</div>';
+    });
+    document.getElementById('cSplit').innerHTML='<div class="split">'+html+'</div>';
+    var leg='';
+    segs.forEach(function(s){ leg+='<div><i style="background:'+s.c+'"></i>'+s.lab+' · <b style="color:#F3F5F8;font-family:var(--mono)">'+rub(s.v)+'</b></div>'; });
+    document.getElementById('cSplitLeg').innerHTML=leg;
+  }
+
+  function renderAssum(m){
+    var el=document.getElementById('assum');
+    var netMargin = P.rate>0 ? Math.round(m.net/P.rate*100) : 0;
+    el.innerHTML =
+      '<b>Как считаем.</b> Ставка '+rub(P.rate)+'/мес − эквайринг '+dec(P.acq,1)+'% ('+rub(m.acqRub)+') − GPS/поддержка '+rub(P.gps)+
+      ' = <b style="color:#FFB020">'+rub(m.net)+' чистыми ('+netMargin+'% маржа)</b>. '+
+      'Тент живёт '+dec(P.lifeY,1)+' лет при '+P.occ+'% загрузке → ~'+Math.round(m.activeMonths)+' активных месяцев, '+Math.round(m.cycles)+' контрактов, '+m.reprints+' перепечаток по '+rub(P.reprint)+'. '+
+      'Капзатрата амортизируется <b>один раз</b>. '+
+      '<span class="warn">Проверить на первых сделках:</span> держится ли премиум (+30–50% к Перевозка24 4–9к / Scanway 6,5к), реальная загрузка и срок удержания рекламодателя, крепление съёмного слоя. Рынок сверки, не рисуем охват — измеряем.';
+  }
+
+  function mono(){ return "ui-monospace,'SF Mono','Consolas',monospace"; }
+
+  syncAll(); recompute();
+})();
+</script>
+</body>
+</html>

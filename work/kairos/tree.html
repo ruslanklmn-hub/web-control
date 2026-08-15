@@ -1,0 +1,622 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAIROS — карманный стратег</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#0a0b12;--bg2:#0d0f1a;--ink:#e8ecf6;--dim:#8a93b4;--line:rgba(255,255,255,.08);
+  --cy:#22d3ee;--vi:#7c5cff;--red:#ff6b6b;--green:#46d39a;--amber:#ffcf7a}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,'Segoe UI',Roboto,sans-serif;line-height:1.5}
+a{color:var(--cy);text-decoration:none}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ---------- ДЕРЕВО ---------- */
+.hero{position:relative;width:100%;min-height:100vh;padding-bottom:130px}
+#cv{position:absolute;top:0;left:0;display:block}
+#labels{position:absolute;top:0;left:0;right:0;pointer-events:none}
+.lab{position:absolute;font-size:12.5px;line-height:1.35;text-shadow:0 1px 9px #000,0 0 3px #000;
+  transition:opacity .2s;will-change:transform}
+.lab.r{transform:translate(-100%,-50%);text-align:right}
+.lab.l{transform:translate(0,-50%);text-align:left}
+.lab.c{transform:translate(-50%,-50%);text-align:center}
+.lab .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lab.one .t{-webkit-line-clamp:1}
+.lab .v{font-weight:700;white-space:nowrap}
+.lab.mv{font-size:13.5px}.lab.mv .t{font-weight:600;color:#cfd6ef}
+.lab.mv.best .t{color:var(--cy)}
+.lab.rt{font-size:11.5px}.lab.rt .t{color:#a8b0d2}.lab.rt.bad .t{color:#ffb0a3}
+.lab.root{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.lab.dimmed{opacity:.18!important}
+
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 26px;gap:16px;z-index:4}
+.brand{font-size:18px;letter-spacing:.16em;font-weight:700}
+.brand b{background:linear-gradient(120deg,var(--vi),var(--cy));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand span{display:block;font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase;font-weight:400;margin-top:2px}
+.nav{display:flex;gap:18px;font-size:13px}
+
+#headwrap{position:absolute;top:56px;left:50%;transform:translateX(-50%);width:min(820px,calc(100% - 40px));z-index:3;
+  pointer-events:none;text-align:center}
+.recbar{font-size:12.5px;line-height:1.45;color:var(--dim);opacity:0;transition:opacity .4s}
+.recbar.on{opacity:1}
+.recbar b{color:var(--cy);font-weight:700}
+.hint{font-size:11px;color:#5b6280;margin-top:6px}
+
+.dock{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(680px,calc(100% - 28px));z-index:6}
+.ask{display:flex;gap:10px;background:rgba(13,15,26,.88);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:9px 9px 9px 15px}
+.ask textarea{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:inherit;font-size:13.5px;resize:none;height:54px;padding-top:9px;outline:none;line-height:1.4}
+.ask button{background:linear-gradient(120deg,var(--vi),var(--cy));color:#08111a;border:0;border-radius:10px;padding:0 20px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.ask button:disabled{opacity:.5;cursor:default}
+#status{text-align:center;font-size:12px;color:var(--dim);margin-top:8px;min-height:15px;
+  background:rgba(10,11,18,.7);border-radius:8px;padding:2px 8px;display:inline-block;position:relative;left:50%;transform:translateX(-50%)}
+#status b{color:var(--cy)}
+
+/* карточка узла */
+#detail{position:fixed;right:20px;bottom:120px;width:min(360px,calc(100% - 32px));z-index:7;display:none;
+  background:rgba(13,15,26,.94);backdrop-filter:blur(14px);border:1px solid rgba(124,92,255,.35);border-radius:14px;padding:16px 18px;
+  box-shadow:0 20px 50px rgba(0,0,0,.55)}
+#detail.on{display:block}
+#detail .dk{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cy);margin-bottom:7px}
+#detail h4{font-size:14.5px;line-height:1.35;margin-bottom:9px}
+#detail .dl{font-size:12.5px;color:#c8cfe6;margin-top:6px}#detail .dl b{color:var(--ink)}
+#detail .x{position:absolute;top:10px;right:13px;color:var(--dim);cursor:pointer;font-size:16px;line-height:1}
+
+/* ---------- РАЗБОР ---------- */
+.analysis{max-width:940px;margin:0 auto;padding:10px 20px 130px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px}
+.card .k{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--cy);margin-bottom:12px}
+.verdict h2{font-size:20px;line-height:1.3}.verdict h2 b{color:var(--cy)}
+.verdict .row{margin-top:11px;font-size:14px;color:#c8cfe6}.verdict .row b{color:var(--ink)}
+.verdict .worst b{color:#ffb0a3}.verdict .dec b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.spec .srow{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:10px 0;border-top:1px solid var(--line)}
+.spec .srow:first-of-type{border-top:0}
+.spec .sa{color:var(--dim)}.spec .ok .sb{color:var(--green)}.spec .flip .sb{color:var(--amber)}
+.aegis{border-color:rgba(255,107,107,.3)}.aegis .k{color:#ff8a8a}
+.aegis .ar{font-size:13.5px;color:#c8cfe6;margin-top:10px}.aegis .ar b{color:var(--ink)}
+.aegis .sev{float:right;font-size:11px;font-weight:700}
+.muted{color:var(--dim);font-size:13px}
+/* план действий */
+.plan{border-color:rgba(70,211,154,.32)}
+.plan .k{color:var(--green)}
+.plan h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:16px 0 8px}
+.plan h3:first-of-type{margin-top:6px}
+.plan .step{display:flex;gap:11px;font-size:13.5px;color:#c8cfe6;padding:7px 0;border-top:1px solid var(--line)}
+.plan .step:first-of-type{border-top:0}
+.plan .n{flex:0 0 20px;height:20px;border-radius:6px;background:rgba(70,211,154,.15);color:var(--green);
+  font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.plan .step b{color:var(--ink)}
+.plan .why{color:var(--dim);font-size:12px;margin-top:2px}
+.plan .when{flex:0 0 auto;color:var(--cy);font-size:12px;font-weight:600;min-width:96px}
+.plan .watch{background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.25);border-radius:11px;padding:12px 14px;font-size:13px;color:#c8cfe6}
+.plan .watch b{color:var(--ink)}.plan .watch .th{color:var(--amber)}
+.plan .pb{font-size:13px;color:#c8cfe6;padding:8px 0;border-top:1px solid var(--line)}
+.plan .pb:first-of-type{border-top:0}
+.plan .pb .tg{color:#ffb0a3}.plan .pb .ac{color:var(--ink)}
+.plan .prep{font-size:13px;color:#c8cfe6;padding:5px 0}
+.plan .prep::before{content:'□ ';color:var(--dim)}
+#detail .planbtn{margin-top:12px;width:100%;background:linear-gradient(120deg,#2a9d78,#46d39a);color:#08150f;border:0;
+  border-radius:9px;padding:9px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+#detail .planbtn:disabled{opacity:.5;cursor:default}
+/* переключатель вида */
+#modeBtn{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:3px 11px;font-size:12px;color:var(--dim)}
+#modeBtn.on{color:#08111a;background:linear-gradient(120deg,var(--vi),var(--cy));border-color:transparent;font-weight:700}
+.moves .mrow{border-top:1px solid var(--line);padding:13px 0}
+.moves .mrow:first-of-type{border-top:0}
+.moves .mt{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.moves .mt b{color:var(--cy)}
+.moves .mb{height:6px;border-radius:4px;background:#1b2032;margin:8px 0 7px;overflow:hidden}
+.moves .mb i{display:block;height:100%;background:linear-gradient(90deg,var(--vi),var(--cy))}
+.moves .mr{font-size:12px;color:var(--dim);display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.moves .mr.bad span:first-child{color:#ffb0a3}
+.forces .fhint{font-size:12.5px;color:var(--dim);margin:-4px 0 14px}
+.frow{margin-bottom:15px}
+.frow .fl{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:6px}
+.frow .nm{display:flex;align-items:center;gap:8px;color:#cfd6ef}
+.frow .nm i{width:8px;height:8px;border-radius:2px}
+.frow .kb{font-size:10px;color:var(--dim)}
+.frow .val{font-weight:700}
+.frow input[type=range]{width:100%;height:4px;-webkit-appearance:none;appearance:none;background:#20263a;border-radius:3px;outline:none}
+.frow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:4px;background:linear-gradient(120deg,var(--vi),var(--cy));cursor:pointer}
+.gref{font-size:11px;color:var(--cy);margin-top:6px}.gref.est{color:var(--dim)}
+.rst{margin-top:4px;font-size:12px;color:var(--dim);background:none;border:1px solid var(--line);border-radius:8px;padding:6px 13px;cursor:pointer}
+.foot{max-width:940px;margin:0 auto;padding:0 20px 130px;font-size:12px;color:var(--dim)}
+.cfg-toggle{cursor:pointer;color:var(--dim);font-size:12.5px}
+.cfg{display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cfg.on{display:grid}.cfg .full{grid-column:1/-1}
+.cfg label{font-size:10.5px;color:var(--dim)}
+.cfg input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 10px;font:inherit;font-size:12.5px;margin-top:3px}
+.cfg .sv{grid-column:1/-1;justify-self:start;background:linear-gradient(120deg,var(--vi),var(--cy));color:#08111a;border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer}
+
+@media(max-width:760px){
+  .grid2{grid-template-columns:1fr}.nav{display:none}
+  .top{padding:14px 16px}.brand{font-size:16px}
+  #headwrap{top:64px;width:calc(100% - 24px)}
+  .recbar{font-size:11.5px;line-height:1.4}
+  .hint{display:none}
+  .lab.mv{font-size:12px}.lab.rt{font-size:10.5px}.lab.root{font-size:9px}
+  .ask{padding:8px 8px 8px 12px}.ask textarea{font-size:13px;height:50px}.ask button{padding:0 14px;font-size:13px}
+  .analysis{padding:8px 14px 130px}.card{padding:18px 16px}
+  .verdict h2{font-size:17px}.verdict .row{font-size:13px}
+  #detail{right:14px;left:14px;width:auto;bottom:112px}
+}
+</style></head><body>
+
+<section class="hero" id="hero">
+  <canvas id="cv"></canvas>
+  <div id="labels"></div>
+  <div class="top">
+    <div class="brand"><b>KAIROS</b><span>карманный стратег</span></div>
+    <div class="nav"><span id="modeBtn">3D-обзор</span><a href="#analysis">разбор ↓</a><a href="./calibration.html">калибровка</a><a href="./index.html">движок</a></div>
+  </div>
+  <div id="headwrap">
+    <div class="recbar" id="rec"></div>
+    <div class="hint">наведи на ветку — подсветится путь · кликни узел — подробности</div>
+  </div>
+</section>
+
+<section class="analysis" id="analysis">
+  <div class="card verdict" id="verdict"><div class="muted">Разыграй решение — здесь появится вердикт.</div></div>
+  <div id="planWrap"></div>
+  <div id="aegisWrap"></div>
+  <div class="card moves" id="movesCard"></div>
+  <div class="grid2">
+    <div class="card spec" id="spec"></div>
+    <div class="card forces" id="forces"></div>
+  </div>
+</section>
+
+<div class="foot">
+  <div>KAIROS — помощник для структурного мышления, не оракул. Для здоровья, права и финансов это не замена специалиста.</div>
+  <div style="margin-top:10px"><span class="cfg-toggle" id="cfgToggle">⚙ настройки модели (OpenRouter / OpenAI-совместимый)</span>
+    <div class="cfg" id="cfg">
+      <div class="full"><label>Base URL</label><input id="c_base" placeholder="https://openrouter.ai/api/v1"></div>
+      <div><label>Model</label><input id="c_model" placeholder="nvidia/nemotron-3-ultra-550b-a55b:free"></div>
+      <div><label>API key (локально в браузере)</label><input id="c_key" type="password" placeholder="sk-or-v1-..."></div>
+      <button class="sv" id="c_save">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="dock">
+  <div class="ask">
+    <textarea id="decision" placeholder="Опиши любое важное решение — работа, отношения, переезд, сделка, здоровье…">Три оператора вручную обрабатывают заявки и документы. Поток растёт. Нанимать четвёртого, автоматизировать обработку или оставить как есть?</textarea>
+    <button id="run">Разыграть</button>
+  </div>
+  <div style="text-align:center"><span id="status"></span></div>
+</div>
+
+<div id="detail"><span class="x" id="detailX">✕</span><div id="detailBody"></div></div>
+
+<script type="module">
+import { MOCK_GAME, recommend, decisiveFactor, opponentSpectrum } from './engine.js';
+import { extractGame, getConfig, saveConfig, hasKey } from './extractor.js';
+import { redTeam } from './redteam.js';
+import { groundForces } from './ground.js';
+import { makePlan } from './plan.js';
+
+const $=(id)=>document.getElementById(id);
+const fmt=(x)=>(x*100).toFixed(0)+'%';
+const esc=(s)=>String(s).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+const clamp01=(x)=>Math.max(0,Math.min(1,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const KIND={opponent:'#ff8a8a',market:'#7dd3fc',internal:'#ffcf7a'};
+const KIND_LBL={opponent:'другая сторона',market:'обстоятельства',internal:'ты сам'};
+
+function status(h){ $('status').innerHTML=h; }
+function refreshCfg(){ const c=getConfig(); $('c_base').value=c.baseURL; $('c_model').value=c.model; $('c_key').value=c.apiKey; }
+$('cfgToggle').onclick=()=>$('cfg').classList.toggle('on');
+$('c_save').onclick=()=>{ saveConfig({baseURL:$('c_base').value.trim(),model:$('c_model').value.trim(),apiKey:$('c_key').value.trim()}); refreshCfg(); status('Настройки сохранены.'); };
+refreshCfg();
+
+const cv=$('cv'), ctx=cv.getContext('2d');
+let W=0,H=0, t0=performance.now(), raf=null;
+let nodes=[], links=[], mouse={x:0,y:0,px:-999,py:-999}, hoverId=null, focusId=null;
+const hex=(h)=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255];};
+const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const mix=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
+const C={cy:hex('#22d3ee'),vi:hex('#7c5cff'),red:hex('#ff6b6b'),green:hex('#46d39a'),dim:hex('#454b6b'),root:hex('#9db4ff')};
+const outColor=(m)=> m<0.5 ? mix(C.red,[214,182,92],m*2) : mix([214,182,92],C.green,(m-0.5)*2);
+
+let currentGame=null, liveGame=null, lastBest=null, dirty=false, contentH=0;
+let lastRes=[], lastDecisive='', lastSignal='';
+
+function mkLabel(cls){ const d=document.createElement('div'); d.className='lab '+cls; $('labels').appendChild(d); return d; }
+function clearTree(){ nodes.forEach(n=>n.el?.remove()); nodes=[]; links=[]; hoverId=null; focusId=null; closeDetail(); }
+
+function buildTree(game){
+  clearTree(); currentGame=game; liveGame=JSON.parse(JSON.stringify(game));
+  const root={id:'__root',type:'root',label:'Решение',ccol:C.root,appearAt:0,seed:0,el:mkLabel('root c'),dispR:0};
+  root.el.textContent='Решение'; nodes.push(root);
+  game.moves.forEach((mv,i)=>{
+    const nd={id:mv.id,type:'move',label:mv.label,ccol:C.vi,appearAt:.10+i*.05,seed:i*1.7,el:mkLabel('mv r'),parent:root,dispR:0};
+    nodes.push(nd); links.push({a:root,b:nd,kind:'move'});
+    (mv.replies||[]).forEach((br,j)=>{
+      const rn={id:mv.id+'|'+br.id,type:'reply',label:br.label,ccol:C.dim,appearAt:.24+(i*3+j)*.03,seed:i*3+j,
+                el:mkLabel('rt l'),parent:nd,mv:mv.id,dispR:0};
+      nodes.push(rn); links.push({a:nd,b:rn,kind:'reply'});
+    });
+  });
+  resize(); updateEncoding(game); buildForceControls(game); t0=performance.now();
+}
+
+// ---- раскладка: колонки, строки по числу ответов, высота растёт под контент ----
+function layout(){
+  if(!nodes.length){ contentH=innerHeight; return; }
+  const narrow=W<760;
+  const hw=$('headwrap');
+  const topPad=Math.max(narrow?112:104, (hw?hw.offsetTop+hw.offsetHeight:70)+26);   // ниже шапки+рекомендации
+  const botPad=narrow?150:130;
+  const colRoot=W*(narrow?0.13:0.11), colMove=W*(narrow?0.46:0.40), colReply=W*(narrow?0.70:0.64);
+  const rowH=narrow?58:54, groupGap=narrow?22:26;
+  const root=nodes.find(n=>n.type==='root');
+  const moves=nodes.filter(n=>n.type==='move');
+  const repliesOf=(m)=>nodes.filter(n=>n.type==='reply'&&n.mv===m.id);
+
+  let y=topPad;
+  moves.forEach(m=>{
+    const rs=repliesOf(m), start=y;
+    if(rs.length){ rs.forEach(r=>{ r.tx=colReply; r.ty=y+rowH/2; y+=rowH; }); }
+    else y+=rowH;
+    m.tx=colMove; m.ty=(start+y)/2;
+    y+=groupGap;
+  });
+  const totalH=y+botPad;
+  if(root){ root.tx=colRoot; root.ty=moves.length?(moves[0].ty+moves[moves.length-1].ty)/2:(topPad+120); }
+
+  // ширины подписей: слева от ходов, справа от ответов
+  const mMax=Math.max(120, colMove - colRoot - (narrow?46:60));
+  const rMax=Math.max(120, W - colReply - (narrow?34:46));
+  nodes.forEach(n=>{
+    if(n.type==='move') n.el.style.maxWidth=mMax+'px';
+    else if(n.type==='reply') n.el.style.maxWidth=rMax+'px';
+  });
+  layout3D();                                   // держим 3D-позиции наготове
+  contentH=Math.max(innerHeight, totalH);
+  $('hero').style.minHeight=contentH+'px';
+  cv.style.width=W+'px'; cv.style.height=contentH+'px';
+  const dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=W*dpr; cv.height=contentH*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  H=contentH;
+}
+function resize(){
+  W=$('hero').clientWidth;
+  if(mode==='3d'){
+    H=contentH=Math.max(420,innerHeight);
+    $('hero').style.minHeight=H+'px';
+    cv.style.width=W+'px'; cv.style.height=H+'px';
+    const dpr=Math.min(2,devicePixelRatio||1); cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    layout3D();
+  } else layout();
+}
+addEventListener('resize',resize);
+
+// ---- значения → размеры/цвета/подписи ----
+function updateEncoding(game){
+  const res=recommend(game,1800,'expected'); const byId={}; res.forEach(r=>byId[r.moveId]=r);
+  const df=decisiveFactor(game), spec=opponentSpectrum(game), best=res[0], second=res[1];
+  lastBest=best; lastRes=res; lastDecisive=df.decisive?.label||'';
+  for(const n of nodes){
+    if(n.type==='root'){ n.r=15; n.tcol=C.root; n.data={kind:'root',title:'Решение',lines:[esc(game.decision)]}; continue; }
+    if(n.type==='move'){
+      const r=byId[n.id]; if(!r) continue; const isBest=n.id===best.moveId;
+      n.r=13+r.value*13; n.tcol=isBest?C.cy:mix(C.vi,[46,52,84],.35); n.best=isBest;
+      n.el.className='lab mv r'+(isBest?' best':'');
+      n.el.innerHTML=`<div class="t">${isBest?'★ ':''}${esc(n.label)}</div><div class="v mono" style="color:${isBest?'#22d3ee':'#8a93b4'}">${fmt(r.value)}</div>`;
+      n.data={kind:'move',title:(isBest?'★ ':'')+n.label,lines:[
+        `Ожидаемо: <b>${fmt(r.expected)}</b>`,
+        `Худший ответ другой стороны → <b>${fmt(r.worst.mean)}</b> («${esc(r.worst.label)}»)`,
+        `Разброс p10–p90: <b>${fmt(r.p10)}–${fmt(r.p90)}</b>`,
+        `Шанс провала: <b>${fmt(r.dieRate)}</b>`]};
+    } else {
+      const r=byId[n.mv]; if(!r) continue; const br=r.branches.find(b=>n.id===n.mv+'|'+b.replyId); if(!br) continue;
+      const isWorst=br.replyId===r.worst.replyId;
+      n.r=7+br.prob*7; n.tcol=outColor(br.mean); n.worst=isWorst;
+      n.el.className='lab rt l'+(isWorst?' bad':'');
+      n.el.innerHTML=`<div class="t">${esc(n.label)}</div><div class="v mono" style="color:${rgba(outColor(br.mean),1)}">${fmt(br.mean)} <span style="color:#6b7391;font-weight:400">· шанс ${fmt(br.prob)}</span></div>`;
+      n.data={kind:'reply',title:'Поворот: '+n.label,lines:[
+        `Вероятность такого ответа: <b>${fmt(br.prob)}</b>`,
+        `Исход этой ветки: <b>${fmt(br.mean)}</b>`+(isWorst?' — <b style="color:#ffb0a3">худший для тебя</b>':''),
+        `Разброс p10–p90: <b>${fmt(br.p10)}–${fmt(br.p90)}</b>`,
+        `Ход: «${esc((currentGame.moves.find(m=>m.id===n.mv)||{}).label||'')}»`]};
+    }
+  }
+  renderAnalysis(best,second,df,spec,res);   // сперва текст рекомендации (влияет на высоту шапки)
+  layout();                                   // потом раскладка с актуальным отступом
+}
+
+// ---- рисование ----
+function activeSet(){ // какие узлы подсвечены (hover/focus)
+  const id=hoverId||focusId; if(!id) return null;
+  const n=nodes.find(x=>x.id===id); if(!n) return null;
+  const s=new Set([n.id]);
+  if(n.type==='move'){ nodes.forEach(x=>{ if(x.mv===n.id) s.add(x.id); }); s.add('__root'); }
+  else if(n.type==='reply'){ s.add(n.mv); s.add('__root'); }
+  else nodes.forEach(x=>s.add(x.id));
+  return s;
+}
+function drawElbow(a,b,col,alpha,w,dash,t){
+  const ar=a.dispR, br=b.dispR;
+  const x1=a.dx+ar+3, x2=b.dx-br-3, y1=a.dy, y2=b.dy;
+  const mx=x1+(x2-x1)*0.45, rr=Math.min(14,Math.abs(y2-y1)/2,Math.abs(x2-mx));
+  ctx.beginPath(); ctx.moveTo(x1,y1);
+  if(Math.abs(y2-y1)<1.5){ ctx.lineTo(x2,y2); }
+  else{ const dir=y2>y1?1:-1;
+    ctx.lineTo(mx-rr,y1); ctx.quadraticCurveTo(mx,y1,mx,y1+rr*dir);
+    ctx.lineTo(mx,y2-rr*dir); ctx.quadraticCurveTo(mx,y2,mx+rr,y2); ctx.lineTo(x2,y2); }
+  ctx.strokeStyle=rgba(col,alpha); ctx.lineWidth=w; ctx.lineJoin='round';
+  if(dash){ ctx.setLineDash([5,8]); ctx.lineDashOffset=-t*22; } else ctx.setLineDash([]);
+  ctx.stroke(); ctx.setLineDash([]);
+}
+function drawNode(n,t,dim){
+  const r=n.dispR; if(r<0.4) return; const x=n.dx,y=n.dy,col=n.ccol, a=dim?0.2:1;
+  if(n.type==='root'){
+    ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.strokeStyle=rgba(col,0.85*a); ctx.lineWidth=2.4; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x,y,r*0.42,0,7); ctx.fillStyle=rgba(col,0.9*a); ctx.fill(); return;
+  }
+  ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fillStyle=rgba(col,(n.best?0.95:0.85)*a); ctx.fill();
+  ctx.lineWidth=n.best?2.4:1.4; ctx.strokeStyle=rgba(n.best?[255,255,255]:col,(n.best?0.5:0.9)*a); ctx.stroke();
+  if(n.worst&&!dim){ const p=0.5+0.5*Math.sin(t*3); ctx.beginPath(); ctx.arc(x,y,r+3+p*3,0,7);
+    ctx.strokeStyle=rgba(C.red,0.12+0.22*p); ctx.lineWidth=1.4; ctx.stroke(); }
+  if(n.best&&!dim){ const p=0.5+0.5*Math.sin(t*1.8); ctx.beginPath(); ctx.arc(x,y,r+4+p*3,0,7);
+    ctx.strokeStyle=rgba(C.cy,0.10+0.13*p); ctx.lineWidth=1.4; ctx.stroke(); }
+  if(hoverId===n.id){ ctx.beginPath(); ctx.arc(x,y,r+7,0,7); ctx.strokeStyle=rgba([255,255,255],0.4); ctx.lineWidth=1.2; ctx.stroke(); }
+}
+
+// ================= 3D-ОБЗОР (отдельный вид, тот же canvas, без библиотек) =================
+let mode='2d';
+const cam={yaw:0.55,pitch:0.22,dist:980,tyaw:0.55,tpitch:0.22,tdist:980};
+const CENTER=[430,0,0];
+function layout3D(){
+  const root=nodes.find(n=>n.type==='root'); if(root) root.p3=[0,0,0];
+  const moves=nodes.filter(n=>n.type==='move'), M=moves.length||1;
+  moves.forEach((m,i)=>{
+    const a=(i/M)*Math.PI*2+0.4;
+    m.p3=[430,Math.cos(a)*185,Math.sin(a)*185]; m.ang=a;
+    const rs=nodes.filter(n=>n.type==='reply'&&n.mv===m.id), R=rs.length||1;
+    rs.forEach((r,j)=>{ const b=a+(j-(R-1)/2)*(R>2?0.42:0.5);
+      r.p3=[870,Math.cos(b)*330,Math.sin(b)*330]; });
+  });
+}
+function project3(p){
+  if(!p) return null;
+  let x=p[0]-CENTER[0], y=p[1]-CENTER[1], z=p[2]-CENTER[2];
+  const cy=Math.cos(cam.yaw), sy=Math.sin(cam.yaw);
+  const x1=x*cy-z*sy, z1=x*sy+z*cy;
+  const cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch);
+  const y1=y*cp-z1*sp, z2=y*sp+z1*cp;
+  const zc=z2+cam.dist; if(zc<60) return null;
+  const f=(W*0.72)/zc;
+  return {x:W/2+x1*f, y:H/2+y1*f, s:f, z:zc};
+}
+function render3D(t){
+  cam.yaw=lerp(cam.yaw,cam.tyaw,0.1); cam.pitch=lerp(cam.pitch,cam.tpitch,0.1); cam.dist=lerp(cam.dist,cam.tdist,0.1);
+  if(!dragging) cam.tyaw+=0.0015;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,255,255,.02)'; ctx.lineWidth=1;
+  for(let x=0;x<W;x+=64){ ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke(); }
+  for(let y=0;y<H;y+=64){ ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke(); }
+
+  const act=activeSet();
+  for(const n of nodes){
+    const ap=Math.max(0,Math.min(1,(t-n.appearAt)/0.55)); const spr=1-Math.pow(1-ap,3);
+    const pr=project3(n.p3); n.pr=pr; n.ap=spr;
+    if(n.tcol) n.ccol=mix(n.ccol,n.tcol,0.14);
+    if(pr){ n.dx=pr.x; n.dy=pr.y; n.dispR=Math.max(2,(n.r||10)*pr.s*spr); } else { n.dx=-1e4; n.dy=-1e4; n.dispR=0; }
+  }
+  const items=[];
+  for(const l of links){ const a=l.a.pr,b=l.b.pr; if(!a||!b) continue;
+    const on=!act||(act.has(l.a.id)&&act.has(l.b.id));
+    const best=(l.kind==='move'&&l.b.best)||(l.kind==='reply'&&l.b.parent.best&&!l.b.worst);
+    const worst=l.kind==='reply'&&l.b.worst;
+    const col=worst?C.red:best?C.cy:C.dim;
+    let alpha=(worst?0.5:best?0.6:0.3)*(on?1:0.14);
+    items.push({z:(a.z+b.z)/2+1, fn:()=>{ ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle=rgba(col,alpha); ctx.lineWidth=(best?2:worst?1.6:1)*Math.min(1.6,b.s*1.1);
+      if(best||worst){ ctx.setLineDash([5,8]); ctx.lineDashOffset=-t*22; } else ctx.setLineDash([]);
+      ctx.stroke(); ctx.setLineDash([]); }});
+  }
+  for(const n of nodes){ if(!n.pr) continue; const dim=act?!act.has(n.id):false;
+    items.push({z:n.pr.z, fn:()=>drawNode(n,t,dim)}); }
+  items.sort((a,b)=>b.z-a.z).forEach(it=>it.fn());
+
+  // подписи: ходы всегда, повороты — при наведении/фокусе или если их немного
+  const replyCount=nodes.filter(n=>n.type==='reply').length;
+  for(const n of nodes){ if(!n.el) continue;
+    const pr=n.pr;
+    if(!pr||pr.z>2600){ n.el.style.opacity=0; continue; }
+    const rel=!act||act.has(n.id);
+    const show = n.type!=='reply' || replyCount<=8 || (act&&act.has(n.id));
+    if(!show){ n.el.style.opacity=0; n.el.style.transform='translate(-9999px,-9999px)'; continue; }
+    const sc=Math.max(0.62,Math.min(1.25,pr.s*1.5));
+    n.el.className='lab one c '+(n.type==='move'?'mv':n.type==='reply'?'rt':'root')+(n.best?' best':'')+(n.worst?' bad':'');
+    n.el.style.maxWidth=(n.type==='move'?230:200)+'px';
+    n.el.style.transform=`translate(-50%,-50%) translate(${pr.x.toFixed(1)}px,${(pr.y-n.dispR-15).toFixed(1)}px) scale(${sc.toFixed(2)})`;
+    n.el.style.opacity=(n.ap||0)*(rel?1:0.18)*Math.max(0.25,Math.min(1,1600/pr.z));
+  }
+}
+function setMode(m){
+  mode=m; $('modeBtn').classList.toggle('on',m==='3d');
+  $('modeBtn').textContent = m==='3d' ? '2D-схема' : '3D-обзор';
+  document.querySelector('.hint').textContent = m==='3d'
+    ? 'тяни — облёт вокруг дерева · колесо — приблизить · клик по узлу — подробности'
+    : 'наведи на ветку — подсветится путь · кликни узел — подробности';
+  nodes.forEach(n=>{ n.el.style.maxWidth=''; n.el.style.opacity=0; n.el.style.transform='translate(-9999px,-9999px)'; });
+  hoverId=null; focusId=null; closeDetail();
+  t0=performance.now();          // переигрываем появление в новом виде
+  resize();
+}
+$('modeBtn').onclick=()=>setMode(mode==='3d'?'2d':'3d');
+
+function frame(){
+  raf=requestAnimationFrame(frame);
+  const t=(performance.now()-t0)/1000;
+  if(dirty){ dirty=false; updateEncoding(liveGame); }
+  if(mode==='3d'){ render3D(t); return; }
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,255,255,.022)'; ctx.lineWidth=1;
+  const gs=48; for(let x=0;x<W;x+=gs){ ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke(); }
+  for(let y=0;y<H;y+=gs){ ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke(); }
+
+  const act=activeSet();
+  for(const n of nodes){
+    const ap=Math.max(0,Math.min(1,(t-n.appearAt)/0.55)); const spr=1-Math.pow(1-ap,3);
+    n.dispR=lerp(n.dispR||0,(n.r||0)*spr,0.2);
+    if(n.tcol) n.ccol=mix(n.ccol,n.tcol,0.14);
+    const fy=Math.sin(t*0.55+n.seed)*1.6;
+    n.dx=(n.tx||0); n.dy=(n.ty||0)+fy;
+  }
+  for(const l of links){
+    const on = !act || (act.has(l.a.id)&&act.has(l.b.id));
+    const best=(l.kind==='move'&&l.b.best)||(l.kind==='reply'&&l.b.parent.best&&!l.b.worst);
+    const worst=l.kind==='reply'&&l.b.worst;
+    const col=worst?C.red:best?C.cy:C.dim;
+    let alpha=worst?0.5:best?0.55:0.3; let w=best?2.2:worst?1.7:1.1;
+    if(act){ if(on){ alpha=Math.min(0.95,alpha+0.35); w+=0.7; } else alpha*=0.16; }
+    drawElbow(l.a,l.b,col,alpha,w,best||worst||(act&&on),t);
+  }
+  for(const n of nodes) drawNode(n,t,act?!act.has(n.id):false);
+  for(const n of nodes){ if(!n.el) continue;
+    const pad=n.dispR+ (n.type==='root'?0:11);
+    let lx,ly=n.dy;
+    if(n.type==='move'){ lx=n.dx-pad; }
+    else if(n.type==='reply'){ lx=n.dx+pad; }
+    else { lx=n.dx; ly=n.dy-n.dispR-16; }
+    n.el.style.transform=(n.type==='move'?'translate(-100%,-50%)':n.type==='reply'?'translate(0,-50%)':'translate(-50%,-50%)')
+      +` translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px)`;
+    n.el.style.opacity=Math.max(0,Math.min(1,(t-n.appearAt)/0.55));
+    n.el.classList.toggle('dimmed', !!(act&&!act.has(n.id)));
+  }
+}
+
+// ---- взаимодействие ----
+function nodeAt(px,py){ let best=null,bd=1e9;
+  for(const n of nodes){ const d=Math.hypot(px-n.dx,py-n.dy); const rr=Math.max(14,n.dispR+9); if(d<rr&&d<bd){ bd=d; best=n; } }
+  return best; }
+let dragging=false,lastPX=0,lastPY=0,movedPx=0;
+cv.addEventListener('pointerdown',e=>{ if(mode!=='3d') return; dragging=true; movedPx=0; lastPX=e.clientX; lastPY=e.clientY;
+  try{ cv.setPointerCapture(e.pointerId); }catch(_){} });
+addEventListener('pointerup',()=>{ dragging=false; });
+cv.addEventListener('pointermove',e=>{
+  if(dragging&&mode==='3d'){ const dx=e.clientX-lastPX, dy=e.clientY-lastPY; lastPX=e.clientX; lastPY=e.clientY;
+    movedPx+=Math.abs(dx)+Math.abs(dy);
+    cam.tyaw-=dx*0.006; cam.tpitch=Math.max(-1.15,Math.min(1.15,cam.tpitch+dy*0.005));
+    cv.style.cursor='grabbing'; return; }
+  const r=cv.getBoundingClientRect();
+  const n=nodeAt(e.clientX-r.left,e.clientY-r.top); hoverId=n?n.id:null;
+  cv.style.cursor=n?'pointer':(mode==='3d'?'grab':'default'); });
+cv.addEventListener('pointerleave',()=>{ hoverId=null; });
+cv.addEventListener('wheel',e=>{ if(mode!=='3d') return; e.preventDefault();
+  cam.tdist=Math.max(380,Math.min(2200,cam.tdist*(1+Math.sign(e.deltaY)*0.09))); },{passive:false});
+cv.addEventListener('click',e=>{ if(movedPx>6){ movedPx=0; return; }
+  const r=cv.getBoundingClientRect();
+  const n=nodeAt(e.clientX-r.left,e.clientY-r.top);
+  if(n){ focusId=(focusId===n.id)?null:n.id; openDetail(n); } else { focusId=null; closeDetail(); } });
+function openDetail(n){ const d=n.data||{};
+  const canPlan = n.type==='move' && hasKey();
+  $('detailBody').innerHTML=
+  `<div class="dk">${n.type==='move'?'Твой ход':n.type==='reply'?'Ответ / поворот':'Решение'}</div>
+   <h4>${esc(d.title||n.label)}</h4>${(d.lines||[]).map(l=>`<div class="dl">${l}</div>`).join('')}
+   ${canPlan?`<button class="planbtn" id="planBtn">📋 План действий для этого хода</button>`:''}
+   ${n.type==='move'&&!hasKey()?`<div class="dl" style="color:#5b6280;margin-top:10px">План действий — в режиме LIVE (вставь ключ ⚙)</div>`:''}`;
+  if(canPlan) $('planBtn').onclick=()=>{ const r=lastRes.find(x=>x.moveId===n.id); if(r){ closeDetail(); runPlan(r); location.hash='#analysis'; } };
+  $('detail').classList.add('on'); }
+function closeDetail(){ $('detail').classList.remove('on'); }
+$('detailX').onclick=()=>{ closeDetail(); focusId=null; };
+
+// ---- карточки разбора ----
+function renderAnalysis(best,second,df,spec,res){
+  const advOk=spec.rows.find(r=>r.id==='adversarial')?.stillBest;
+  $('rec').className='recbar on';
+  $('rec').innerHTML=`Рекомендую: <b>${esc(best.label)}</b> · ожидаемо ${fmt(best.expected)} · худший поворот ${fmt(best.worst.mean)} · устойчивость ${spec.robust}/${spec.total}`;
+  $('verdict').innerHTML=`<div class="k">Вердикт</div>
+    <h2><b>${esc(best.label)}</b> — ожидаемо ${fmt(best.expected)} против ${fmt(second?.expected??0)}</h2>
+    <div class="row worst">Если другая сторона ответит по тебе худшим образом («${esc(best.worst.label)}») → падает до <b>${fmt(best.worst.mean)}</b>${advOk?' — и всё равно лучший ход':' — тут спорит с другим (см. спектр)'}.</div>
+    <div class="row dec">Решает одно: <b>${esc(df.decisive.label)}</b> (свинг ${(df.decisive.swing*100).toFixed(0)} п.п.) — ${df.decisive.grounded?'<span style="color:#7dd3fc">📊 подкреплено данными</span>':'<span style="color:#ffcf7a">⚠️ данных нет, оценка ИИ</span>'}. Это твой опережающий индикатор.</div>`;
+  $('movesCard').innerHTML=`<div class="k">Все ходы и повороты</div>`+res.map((r,i)=>`
+    <div class="mrow"><div class="mt"><span>${i===0?'★ ':''}<b>${esc(r.label)}</b></span><span class="mono">${fmt(r.value)}</span></div>
+      <div class="mb"><i style="width:${(r.value*100).toFixed(0)}%"></i></div>
+      ${r.branches.map(b=>`<div class="mr${b.replyId===r.worst.replyId?' bad':''}"><span>↳ ${esc(b.label)}</span><span class="mono">${fmt(b.mean)} · шанс ${fmt(b.prob)}</span></div>`).join('')}
+    </div>`).join('');
+  $('spec').innerHTML=`<div class="k">Спектр раскладов · устойчивость</div>${spec.rows.map(r=>`
+    <div class="srow ${r.stillBest?'ok':'flip'}"><span class="sa">${r.label}</span><span class="sb mono">${r.stillBest?`✓ держится · ${fmt(r.recVal)}`:`✗ лучше «${esc(r.bestLabel)}» ${fmt(r.bestVal)}`}</span></div>`).join('')}`;
+}
+function renderAegisIdle(){ $('aegisWrap').innerHTML=''; }
+function renderAegisLoading(){ $('aegisWrap').innerHTML=`<div class="card aegis"><div class="k">AEGIS · красная команда</div><div class="muted">стресс-тестит рекомендацию…</div></div>`; }
+function renderAegis(rt){
+  const sc={low:'#7dd3fc',medium:'#ffcf7a',high:'#ff6b6b'}[rt.severity]||'#ffcf7a';
+  const sl={low:'низкая',medium:'средняя',high:'высокая'}[rt.severity]||rt.severity;
+  $('aegisWrap').innerHTML=`<div class="card aegis"><div class="k">AEGIS · красная команда против своего же совета <span class="sev" style="color:${sc}">уязвимость: ${sl}</span></div>
+    <div class="ar"><b>Довод против:</b> ${esc(rt.attack)}</div>
+    <div class="ar"><b>Где взрывается:</b> ${esc(rt.scenario)}</div>
+    <div class="ar"><b>Ранний сигнал:</b> <span style="color:#ffcf7a">${esc(rt.signal)}</span></div></div>`;
+}
+// ---- план действий ----
+function renderPlanLoading(label){ $('planWrap').innerHTML=`<div class="card plan"><div class="k">План действий · «${esc(label)}»</div><div class="muted">собираю конкретные шаги…</div></div>`; }
+function renderPlan(p){
+  $('planWrap').innerHTML=`<div class="card plan">
+    <div class="k">План действий · «${esc(p.move)}»</div>
+    <h3>Первые 48 часов</h3>
+    ${p.first48h.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div><b>${esc(s.do)}</b>${s.why?`<div class="why">${esc(s.why)}</div>`:''}</div></div>`).join('')}
+    <h3>Ближайшие недели</h3>
+    ${p.weeks2.map(s=>`<div class="step"><div class="when">${esc(s.when)}</div><div>${esc(s.do)}</div></div>`).join('')}
+    <h3>Что отслеживать</h3>
+    <div class="watch"><b>${esc(p.watch.metric)}</b>${p.watch.threshold?` — порог смены курса: <span class="th">${esc(p.watch.threshold)}</span>`:''}${p.watch.cadence?`<div class="why" style="margin-top:4px">проверять: ${esc(p.watch.cadence)}</div>`:''}</div>
+    ${p.planB.length?`<h3>План Б — если события повернут так</h3>
+      ${p.planB.map(b=>`<div class="pb"><span class="tg">Если: ${esc(b.trigger)}</span><br><span class="ac">→ ${esc(b.action)}</span></div>`).join('')}`:''}
+    ${p.prep.length?`<h3>Подготовить заранее</h3>${p.prep.map(x=>`<div class="prep">${esc(x)}</div>`).join('')}`:''}
+  </div>`;
+}
+async function runPlan(mv){
+  if(!hasKey()||!mv||!currentGame) return;
+  renderPlanLoading(mv.label);
+  try{ renderPlan(await makePlan(currentGame,mv,{decisive:lastDecisive,signal:lastSignal})); }
+  catch(e){ $('planWrap').innerHTML=`<div class="card plan"><div class="k">План действий</div><div class="muted">не удалось собрать: ${esc(e.message)}</div></div>`; }
+}
+
+function buildForceControls(game){
+  const box=$('forces');
+  box.innerHTML=`<div class="k">Силы решения</div><div class="fhint">Тяни — дерево и вердикт пересчитываются вживую.</div>`;
+  game.forces.forEach((f,k)=>{
+    const mid=Math.round((f.min+f.max)/2*100), hw=(f.max-f.min)/2;
+    const row=document.createElement('div'); row.className='frow';
+    row.innerHTML=`<div class="fl"><span class="nm"><i style="background:${KIND[f.kind]||'#8a93b4'}"></i>${esc(f.label)} <span class="kb">${KIND_LBL[f.kind]||f.kind}</span></span><span class="val mono" id="fv${k}">${mid}%</span></div>
+      <input type="range" min="3" max="97" value="${mid}" id="fs${k}">
+      ${f.grounded&&f.refClass?`<div class="gref">📊 ${esc(f.refClass)}</div>`:`<div class="gref est">оценка ИИ</div>`}`;
+    box.appendChild(row);
+    row.querySelector('input').addEventListener('input',(e)=>{ const v=+e.target.value/100; $('fv'+k).textContent=e.target.value+'%';
+      const lf=liveGame.forces[k]; lf.min=clamp01(v-hw); lf.max=clamp01(v+hw); dirty=true; });
+  });
+  const rst=document.createElement('button'); rst.className='rst'; rst.textContent='Сбросить силы';
+  rst.onclick=()=>{ liveGame=JSON.parse(JSON.stringify(currentGame)); buildForceControls(currentGame); dirty=true; };
+  box.appendChild(rst);
+}
+
+async function runAegis(){ if(!hasKey()||!lastBest){ renderAegisIdle(); return; } renderAegisLoading();
+  const best=lastBest;
+  try{ const rt=await redTeam(currentGame,best); lastSignal=rt.signal||''; renderAegis(rt); }
+  catch(e){ $('aegisWrap').innerHTML=`<div class="card aegis"><div class="k">AEGIS</div><div class="muted">недоступен: ${esc(e.message)}</div></div>`; }
+  await runPlan(best);   // план действий для рекомендованного хода
+}
+
+async function run(){
+  const d=$('decision').value.trim(); if(!d) return; $('run').disabled=true; renderAegisIdle(); $('planWrap').innerHTML=''; lastSignal='';
+  try{
+    if(hasKey()){
+      status('🌳 Собираю дерево…'); const g=await extractGame(d); buildTree(g); status('режим <b>LIVE</b>');
+      try{ status('📊 Заземляю силы…'); await groundForces(g); buildTree(g); status(`режим <b>LIVE</b> · +заземление (${g.groundedCount||0})`); }catch(e){ status('режим <b>LIVE</b>'); }
+      runAegis();
+    } else { buildTree(MOCK_GAME); status('режим <b>DEMO</b> — вставь ключ (⚙ внизу)'); }
+  }catch(e){ status('Ошибка: '+e.message+' — показываю DEMO.'); buildTree(MOCK_GAME); }
+  $('run').disabled=false;
+}
+$('run').onclick=run;
+
+function boot(){ if(currentGame) return; W=$('hero').clientWidth; buildTree(MOCK_GAME);
+  status(hasKey()?'режим <b>LIVE</b> — впиши решение и жми «Разыграть»':'режим <b>DEMO</b> — вставь ключ (⚙ внизу)');
+  if(!raf) frame(); }
+if(document.readyState!=='loading') boot(); else addEventListener('DOMContentLoaded',boot);
+setTimeout(()=>{ if(!raf) boot(); },1200);
+window.__k={buildTree,updateEncoding,setMode,renderPlan,openDetail,
+  get nodes(){return nodes;},get contentH(){return contentH;},get mode(){return mode;},get lastRes(){return lastRes;}};
+</script>
+</body></html>
