@@ -98,6 +98,7 @@
   .filters button[aria-pressed="true"]{background:var(--ink-deep);color:#fff;border-color:var(--ink-deep)}
   .works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
   .case{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s;text-decoration:none;color:inherit}
+  .case--static:hover{transform:none;box-shadow:var(--shadow-sm)}
   .case:hover{transform:translateY(-10px);box-shadow:var(--shadow-lg);border-color:var(--line-2)}
   .case.hide{display:none}
   .frame{position:relative;margin:14px 14px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 24px rgba(11,13,20,.1)}
@@ -294,23 +295,22 @@
         </div>
       </a>
 
-      <a class="case" data-cat="product" href="https://luxenta.ru" target="_blank" rel="noopener" data-reveal>
+      <div class="case case--static" data-cat="product" data-reveal>
         <div class="frame">
-          <div class="bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">luxenta.ru</span></div>
-          <div class="shot"><span class="status live">В продакшене</span><img src="shots/luxenta.jpg" alt="LUXENTA — образовательная экосистема" loading="lazy" width="1200" height="750"></div>
+          <div class="bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">luxenta</span></div>
+          <div class="shot"><span class="status demo">Готовится к запуску</span><img src="shots/luxenta.jpg" alt="LUXENTA — образовательная экосистема" loading="lazy" width="1200" height="750"></div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag">EdTech</span><span class="tag">Next.js</span><span class="tag">Личный кабинет</span></div>
           <h3>LUXENTA · образовательная платформа</h3>
           <p>Лендинг онлайн-школы: методика, программы, тарифы, заявка. За ним — платформа с кабинетами, документами и биллингом.</p>
-          <span class="open">Открыть сайт <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
         </div>
-      </a>
+      </div>
 
-      <a class="case" data-cat="product" href="https://certalis.ru" target="_blank" rel="noopener" data-reveal>
+      <a class="case" data-cat="product" href="https://ruslanklmn-hub.github.io/certalis/" target="_blank" rel="noopener" data-reveal>
         <div class="frame">
-          <div class="bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">certalis.ru</span></div>
-          <div class="shot"><span class="status live">В продакшене</span><img src="shots/certalis.jpg" alt="Серталис — верификация кандидатов" loading="lazy" width="1200" height="750"></div>
+          <div class="bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">certalis</span></div>
+          <div class="shot"><span class="status live">Сайт открыт</span><img src="shots/certalis.jpg" alt="Серталис — верификация кандидатов" loading="lazy" width="1200" height="750"></div>
         </div>
         <div class="meta">
           <div class="tags"><span class="tag">HR-tech</span><span class="tag">B2B</span><span class="tag">Продуктовый лендинг</span></div>
@@ -600,8 +600,7 @@
       <div class="foot-col">
         <h4>Работы</h4>
         <a href="https://profradar.com" target="_blank" rel="noopener">Профрадар · сервис</a>
-        <a href="https://luxenta.ru" target="_blank" rel="noopener">LUXENTA · платформа</a>
-        <a href="https://certalis.ru" target="_blank" rel="noopener">Серталис · B2B-сервис</a>
+        <a href="https://ruslanklmn-hub.github.io/certalis/" target="_blank" rel="noopener">Серталис · B2B-сервис</a>
         <a href="work/kairos/tree.html" target="_blank" rel="noopener">KAIROS · визуализация</a>
         <a href="#works">Все 12 работ</a>
       </div>
